@@ -118,6 +118,94 @@ export const tools: Tool[] = [
     keywords: ["find and replace", "search replace", "regex replace", "text replace"],
     relatedSlugs: ["regex-tester", "remove-duplicate-lines"],
   },
+  {
+    slug: "character-counter",
+    name: "Character Counter",
+    description: "Detailed character, word, line, and paragraph statistics for any text.",
+    longDescription:
+      "Paste text to see total characters, counts without whitespace, letters, digits, spaces, other symbols, words, sentences, paragraphs, and lines in a clear grid. Uses Unicode-aware letter and digit detection for international content.",
+    category: "text",
+    icon: "🔢",
+    keywords: ["character count", "text statistics", "letter count", "paragraph count", "line count"],
+    relatedSlugs: ["word-counter", "whitespace-remover"],
+  },
+  {
+    slug: "number-to-words",
+    name: "Number to Words",
+    description: "Spell numbers in English, including negatives, decimals, and large magnitudes.",
+    longDescription:
+      "Convert numeric input into English words with support for negative values, decimal fractions read digit by digit after \"point\", and integers up to roughly 999 trillion. Helpful for checks, legal wording, and accessibility copy.",
+    category: "text",
+    icon: "🔤",
+    keywords: ["number to words", "spell number", "english numbers", "amount in words"],
+    relatedSlugs: ["text-repeater", "roman-numeral-converter"],
+  },
+  {
+    slug: "text-sorter",
+    name: "Text Sorter",
+    description: "Sort lines alphabetically, by length, numerically, or shuffle randomly.",
+    longDescription:
+      "Paste a list and reorder lines A to Z, Z to A, shortest to longest or the reverse, by leading number, or shuffle. Toggle case-insensitive ordering and strip empty lines before sorting.",
+    category: "text",
+    icon: "📑",
+    keywords: ["sort lines", "alphabetical sort", "shuffle lines", "text sort"],
+    relatedSlugs: ["remove-duplicate-lines", "find-and-replace"],
+  },
+  {
+    slug: "whitespace-remover",
+    name: "Whitespace Remover",
+    description: "Trim, collapse spaces, remove tabs, blank lines, or all spaces with live counts.",
+    longDescription:
+      "Clean up pasted text with checkboxes for trimming ends, collapsing runs of spaces, removing every space character, dropping blank lines, and stripping tabs. Compare character counts before and after each change.",
+    category: "text",
+    icon: "🧽",
+    keywords: ["remove whitespace", "trim text", "collapse spaces", "remove blank lines"],
+    relatedSlugs: ["character-counter", "find-and-replace"],
+  },
+  {
+    slug: "text-repeater",
+    name: "Text Repeater",
+    description: "Repeat text many times with newline, space, comma, or custom separators.",
+    longDescription:
+      "Enter a snippet, choose how many copies you need (up to 10000), and pick a separator such as newline, space, comma, or your own string. Copy the combined result and see the total output length in characters.",
+    category: "text",
+    icon: "🔁",
+    keywords: ["repeat text", "duplicate string", "bulk text", "separator"],
+    relatedSlugs: ["lorem-ipsum-generator", "number-to-words"],
+  },
+  {
+    slug: "upside-down-text",
+    name: "Upside Down Text",
+    description: "Flip text with Unicode upside-down letters and reverse for physical flipping.",
+    longDescription:
+      "Map letters, digits, and common punctuation to upside-down Unicode characters, then reverse the string so it reads correctly when you rotate the page. Copy the result for social posts or playful messages.",
+    category: "text",
+    icon: "🙃",
+    keywords: ["upside down text", "flip text", "unicode flip", "fun text"],
+    relatedSlugs: ["text-reverser", "strikethrough-text"],
+  },
+  {
+    slug: "strikethrough-text",
+    name: "Strikethrough Text",
+    description: "Apply Unicode combining strikethrough, underline, or slash overlay to each character.",
+    longDescription:
+      "Generate styled text using combining characters U+0336, U+0332, and U+0338 after each glyph. Copy each variant separately. Appearance depends on fonts; newlines are left unmarked.",
+    category: "text",
+    icon: "✂️",
+    keywords: ["strikethrough unicode", "combining character", "fancy text", "line through text"],
+    relatedSlugs: ["upside-down-text", "small-text-generator"],
+  },
+  {
+    slug: "small-text-generator",
+    name: "Small Text Generator",
+    description: "Unicode superscript and subscript versions of your text with copy buttons.",
+    longDescription:
+      "Convert supported letters and digits to modifier superscript or subscript Unicode. Characters without a dedicated code point stay normal and are listed so you know what did not change.",
+    category: "text",
+    icon: "ᵀˢ",
+    keywords: ["superscript text", "subscript unicode", "small caps unicode", "tiny text"],
+    relatedSlugs: ["case-converter", "strikethrough-text"],
+  },
 
   // ── Developer Tools ──
   {
@@ -253,6 +341,94 @@ export const tools: Tool[] = [
     keywords: ["timezone converter", "time zone", "world clock", "time conversion", "utc converter"],
     relatedSlugs: ["temperature-converter", "speed-converter"],
   },
+  {
+    slug: "aspect-ratio-calculator",
+    name: "Aspect Ratio Calculator",
+    description: "Simplify display ratios, apply presets, or compute a missing width or height from a ratio.",
+    longDescription:
+      "Enter width and height to get a reduced ratio (for example 1920 by 1080 to 16 to 9) plus a decimal width-to-height value. Switch to ratio mode to fix one side when you know the other and the ratio. Includes one-click presets for 16 to 9, 4 to 3, 1 to 1, 21 to 9, and 9 to 16.",
+    category: "converter",
+    icon: "📐",
+    keywords: ["aspect ratio", "16:9", "resolution", "video ratio", "display ratio"],
+    relatedSlugs: ["length-converter", "area-converter"],
+  },
+  {
+    slug: "shoe-size-converter",
+    name: "Shoe Size Converter",
+    description: "Convert shoe sizes between US men, US women, EU, UK, and Japan (cm) with a clear grid.",
+    longDescription:
+      "Pick your sizing system, enter your size, and see interpolated equivalents across US men, US women, EU, UK, and Japanese length in centimeters. Uses a retail-style chart with linear interpolation between tabulated points. Fit varies by brand; use this as a starting guide.",
+    category: "converter",
+    icon: "👟",
+    keywords: ["shoe size", "us to eu shoe", "uk shoe size", "jp cm shoe", "size chart"],
+    relatedSlugs: ["length-converter", "weight-converter"],
+  },
+  {
+    slug: "cooking-converter",
+    name: "Cooking Unit Converter",
+    description: "Convert kitchen volume and weight units, plus cup weights for common ingredients.",
+    longDescription:
+      "Convert between cups, tablespoons, teaspoons, milliliters, liters, fluid ounces, pints, quarts, and US gallons. Convert grams, ounces, and pounds. Includes approximate grams per US cup for flour, sugars, butter, oats, rice, water, and milk to help with baking.",
+    category: "converter",
+    icon: "🥄",
+    keywords: ["cooking converter", "cup to ml", "tbsp to tsp", "grams per cup", "kitchen units"],
+    relatedSlugs: ["weight-converter", "volume-converter"],
+  },
+  {
+    slug: "fuel-cost-calculator",
+    name: "Fuel Cost Calculator",
+    description: "Estimate fuel volume and trip cost for US miles and mpg or metric km and liters per 100 km.",
+    longDescription:
+      "Enter distance, vehicle efficiency, and fuel price. US mode uses miles, miles per gallon, and price per gallon. Metric mode uses kilometers, liters per 100 km or km per liter, and price per liter. Outputs total fuel needed and total cost for the trip.",
+    category: "math",
+    icon: "⛽",
+    keywords: ["fuel cost", "gas calculator", "mpg cost", "l per 100km", "trip fuel"],
+    relatedSlugs: ["length-converter", "percentage-calculator"],
+  },
+  {
+    slug: "electricity-cost-calculator",
+    name: "Electricity Cost Calculator",
+    description: "Estimate kWh and daily to yearly cost from wattage, hours per day, and price per kWh.",
+    longDescription:
+      "Enter device wattage, average hours of use per day, and your electricity rate per kilowatt-hour. See average daily energy in kWh plus estimated cost and energy for a week, month, and year at the same usage pattern.",
+    category: "math",
+    icon: "💡",
+    keywords: ["electricity cost", "kwh calculator", "watt cost", "energy bill", "power cost"],
+    relatedSlugs: ["percentage-calculator", "compound-interest-calculator"],
+  },
+  {
+    slug: "area-converter",
+    name: "Area Converter",
+    description: "Convert between metric and imperial area units including acres and hectares.",
+    longDescription:
+      "Enter a value and source unit to see all other units at once: square millimeters through square kilometers, square inches, square feet, square yards, acres, hectares, and square miles. Handy for land, floor plans, and science.",
+    category: "converter",
+    icon: "⬛",
+    keywords: ["area converter", "acres to hectares", "sq ft to sq m", "square miles"],
+    relatedSlugs: ["length-converter", "volume-converter"],
+  },
+  {
+    slug: "volume-converter",
+    name: "Volume Converter",
+    description: "Convert milliliters, liters, cubic meters, and US cups through gallons in one view.",
+    longDescription:
+      "Enter a volume and pick a source unit to populate every other unit in the list: milliliters, liters, cubic meters, US teaspoons, tablespoons, fluid ounces, cups, pints, quarts, and gallons. All values derive from standard US liquid definitions.",
+    category: "converter",
+    icon: "🧪",
+    keywords: ["volume converter", "ml to cups", "liters to gallons", "fluid ounces"],
+    relatedSlugs: ["cooking-converter", "length-converter"],
+  },
+  {
+    slug: "pressure-converter",
+    name: "Pressure Converter",
+    description: "Convert pascal, kilopascal, bar, psi, atmosphere, mmHg, and inHg in one step.",
+    longDescription:
+      "Enter pressure in any supported unit to see the rest: Pascal, kilopascal, bar, pounds per square inch, standard atmosphere, millimeters of mercury (torr), and inches of mercury. Useful for weather, HVAC, tires, and lab work.",
+    category: "converter",
+    icon: "🎈",
+    keywords: ["pressure converter", "psi to bar", "kpa to atm", "mmhg", "inhg"],
+    relatedSlugs: ["temperature-converter", "length-converter"],
+  },
 
   // ── Generators ──
   {
@@ -384,6 +560,94 @@ export const tools: Tool[] = [
     keywords: ["tip calculator", "bill splitter", "gratuity calculator", "split bill", "restaurant tip"],
     relatedSlugs: ["percentage-calculator", "loan-calculator"],
   },
+  {
+    slug: "salary-calculator",
+    name: "Salary Calculator",
+    description: "Convert between annual, monthly, weekly, and hourly pay using your work schedule.",
+    longDescription:
+      "Enter any one salary figure (annual, monthly, weekly, or hourly) and see the rest update automatically. Set hours per week and weeks per year so hourly and weekly figures match how you work. Ideal for job offers, freelancing rates, and budgeting.",
+    category: "math",
+    icon: "💼",
+    keywords: ["salary calculator", "hourly to annual", "annual to hourly", "pay converter", "wage calculator"],
+    relatedSlugs: ["tip-calculator", "loan-calculator"],
+  },
+  {
+    slug: "roi-calculator",
+    name: "ROI Calculator",
+    description: "Compute return on investment, annualized return, and profit or loss over time.",
+    longDescription:
+      "Enter initial investment, final value, and time in years to see total ROI percentage, CAGR-style annualized return, and absolute profit or loss. Useful for comparing investments and tracking portfolio performance.",
+    category: "math",
+    icon: "📈",
+    keywords: ["roi calculator", "return on investment", "cagr calculator", "investment return", "profit calculator"],
+    relatedSlugs: ["compound-interest-calculator", "inflation-calculator"],
+  },
+  {
+    slug: "discount-calculator",
+    name: "Discount Calculator",
+    description: "Find the sale price and savings from an original price and discount percentage.",
+    longDescription:
+      "Enter an original price and discount percent to see the final price and how much you save. Quick preset buttons cover common discounts (5% through 50%). Helpful for shopping, retail math, and promotions.",
+    category: "math",
+    icon: "🏷️",
+    keywords: ["discount calculator", "sale price", "percent off", "savings calculator", "markdown calculator"],
+    relatedSlugs: ["percentage-calculator", "sales-tax-calculator"],
+  },
+  {
+    slug: "markup-calculator",
+    name: "Markup Calculator",
+    description: "Calculate selling price and margin from cost and markup, or reverse-engineer from prices.",
+    longDescription:
+      "Forward mode: enter cost and markup on cost to get selling price and profit margin percentage. Reverse mode: enter cost and selling price to get markup percentage and margin. Built for retail, wholesale, and product pricing.",
+    category: "math",
+    icon: "📊",
+    keywords: ["markup calculator", "margin calculator", "cost plus pricing", "selling price", "retail markup"],
+    relatedSlugs: ["discount-calculator", "break-even-calculator"],
+  },
+  {
+    slug: "sales-tax-calculator",
+    name: "Sales Tax Calculator",
+    description: "Add sales tax to a pre-tax amount with common US rate presets.",
+    longDescription:
+      "Enter a pre-tax amount and tax rate to see tax owed and the total with tax. One-tap presets list typical combined US sales tax examples (rates vary by state and locality). Straightforward checkout and expense math.",
+    category: "math",
+    icon: "🧾",
+    keywords: ["sales tax calculator", "tax calculator", "vat calculator", "total with tax", "checkout calculator"],
+    relatedSlugs: ["discount-calculator", "tip-calculator"],
+  },
+  {
+    slug: "savings-goal-calculator",
+    name: "Savings Goal Calculator",
+    description: "Estimate how many months to reach a savings goal with contributions and interest.",
+    longDescription:
+      "Set a target balance, what you have now, a monthly contribution, and an annual interest rate. Uses an end-of-month compound model to estimate months until you reach the goal and shows a simple text progress bar toward the target.",
+    category: "math",
+    icon: "🎯",
+    keywords: ["savings goal", "how long to save", "monthly savings calculator", "emergency fund calculator", "compound savings"],
+    relatedSlugs: ["compound-interest-calculator", "loan-calculator"],
+  },
+  {
+    slug: "break-even-calculator",
+    name: "Break-Even Calculator",
+    description: "Find break-even units and revenue from fixed costs, variable cost, and price.",
+    longDescription:
+      "Enter fixed costs, variable cost per unit, and selling price to get contribution margin, break-even quantity, and break-even revenue. Includes a compact text indicator for quick intuition.",
+    category: "math",
+    icon: "⚖️",
+    keywords: ["break even calculator", "breakeven analysis", "fixed costs", "contribution margin", "startup costs"],
+    relatedSlugs: ["markup-calculator", "roi-calculator"],
+  },
+  {
+    slug: "inflation-calculator",
+    name: "Inflation Calculator",
+    description: "See future nominal amounts, purchasing power, and a year-by-year inflation table.",
+    longDescription:
+      "Enter an amount, annual inflation rate, and number of years to view future nominal cost for the same buying power, the purchasing power of your initial amount in today's dollars, and estimated lost buying power. Includes a year-by-year table (first 10 rows) with an ellipsis when more years exist.",
+    category: "math",
+    icon: "📉",
+    keywords: ["inflation calculator", "purchasing power", "future value inflation", "cpi calculator", "real value"],
+    relatedSlugs: ["compound-interest-calculator", "roi-calculator"],
+  },
 
   // ── Developer Tools (CSS & Code) ──
   {
@@ -477,6 +741,74 @@ export const tools: Tool[] = [
     icon: "⏱️",
     keywords: ["online timer", "stopwatch", "countdown timer", "lap timer", "online clock"],
     relatedSlugs: ["date-calculator", "random-number-generator"],
+  },
+
+  // ── Math Tools (Tier 1) ──
+  {
+    slug: "scientific-calculator",
+    name: "Scientific Calculator",
+    description: "Full-featured calculator with trigonometry, logarithms, powers, and memory.",
+    longDescription:
+      "A comprehensive scientific calculator with basic arithmetic, trigonometric functions (sin, cos, tan), logarithms (log, ln), square root, powers, factorial, and constants (pi, e). Features a button grid layout with a clear expression display and result readout. All calculations run in your browser.",
+    category: "math",
+    icon: "🧮",
+    keywords: ["scientific calculator", "math calculator", "trig calculator", "sin cos tan", "logarithm"],
+    relatedSlugs: ["percentage-calculator", "quadratic-equation-solver"],
+  },
+  {
+    slug: "gpa-calculator",
+    name: "GPA Calculator",
+    description: "Calculate weighted GPA on a 4.0 scale from letter grades and credit hours.",
+    longDescription:
+      "Add your courses with letter grades (A+ through F) and credit hours to calculate your cumulative weighted GPA on a 4.0 scale. See quality points per course and totals. Add or remove courses dynamically. Perfect for students tracking academic performance.",
+    category: "math",
+    icon: "🎓",
+    keywords: ["gpa calculator", "grade point average", "college gpa", "weighted gpa", "grade calculator"],
+    relatedSlugs: ["average-calculator", "percentage-calculator"],
+  },
+  {
+    slug: "standard-deviation-calculator",
+    name: "Standard Deviation Calculator",
+    description: "Calculate mean, median, mode, variance, and standard deviation from a data set.",
+    longDescription:
+      "Enter numbers separated by commas or newlines to instantly calculate count, sum, mean, median, mode, range, population and sample variance, and population and sample standard deviation. Essential for statistics students and data analysts.",
+    category: "math",
+    icon: "📊",
+    keywords: ["standard deviation", "statistics calculator", "variance", "mean median mode", "data analysis"],
+    relatedSlugs: ["average-calculator", "percentage-calculator"],
+  },
+  {
+    slug: "fraction-calculator",
+    name: "Fraction Calculator",
+    description: "Add, subtract, multiply, and divide fractions with automatic simplification.",
+    longDescription:
+      "Enter two fractions and choose an operation: add, subtract, multiply, or divide. Results are automatically simplified using the greatest common divisor. See both the simplified fraction and its decimal equivalent. Handles division by zero gracefully.",
+    category: "math",
+    icon: "➗",
+    keywords: ["fraction calculator", "simplify fractions", "add fractions", "fraction math", "gcd"],
+    relatedSlugs: ["percentage-calculator", "quadratic-equation-solver"],
+  },
+  {
+    slug: "quadratic-equation-solver",
+    name: "Quadratic Equation Solver",
+    description: "Solve ax² + bx + c = 0 with real or complex roots, vertex, and axis of symmetry.",
+    longDescription:
+      "Enter coefficients a, b, and c to solve any quadratic equation. Displays the discriminant, both roots (real or complex), vertex coordinates (h, k), and axis of symmetry. Handles all cases: two distinct real roots, one repeated root, and complex conjugate roots.",
+    category: "math",
+    icon: "📐",
+    keywords: ["quadratic equation", "quadratic formula", "solve equation", "roots", "vertex"],
+    relatedSlugs: ["scientific-calculator", "fraction-calculator"],
+  },
+  {
+    slug: "average-calculator",
+    name: "Average Calculator",
+    description: "Calculate arithmetic, weighted, geometric, and harmonic means from a set of numbers.",
+    longDescription:
+      "Enter numbers to calculate multiple types of averages: arithmetic mean, weighted mean (with custom weights), geometric mean, and harmonic mean. Also shows median, mode, and range. Clean tabular display makes it easy to compare different average types.",
+    category: "math",
+    icon: "📈",
+    keywords: ["average calculator", "mean calculator", "weighted average", "geometric mean", "harmonic mean"],
+    relatedSlugs: ["standard-deviation-calculator", "gpa-calculator"],
   },
 ];
 

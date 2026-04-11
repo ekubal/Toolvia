@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: "40+", label: "Free Tools" },
+  { value: "70+", label: "Free Tools" },
   { value: "100%", label: "Client-Side" },
   { value: "Zero", label: "Sign-Up Required" },
   { value: "5", label: "Categories" },

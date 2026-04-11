@@ -10,6 +10,14 @@ const components: Record<string, React.ComponentType> = {
   "slug-generator": dynamic(() => import("./implementations/SlugGenerator")),
   "remove-duplicate-lines": dynamic(() => import("./implementations/RemoveDuplicateLines")),
   "find-and-replace": dynamic(() => import("./implementations/FindAndReplace")),
+  "character-counter": dynamic(() => import("./implementations/CharacterCounter")),
+  "number-to-words": dynamic(() => import("./implementations/NumberToWords")),
+  "text-sorter": dynamic(() => import("./implementations/TextSorter")),
+  "whitespace-remover": dynamic(() => import("./implementations/WhitespaceRemover")),
+  "text-repeater": dynamic(() => import("./implementations/TextRepeater")),
+  "upside-down-text": dynamic(() => import("./implementations/UpsideDownText")),
+  "strikethrough-text": dynamic(() => import("./implementations/StrikethroughText")),
+  "small-text-generator": dynamic(() => import("./implementations/SmallTextGenerator")),
 
   // Developer Tools
   "json-formatter": dynamic(() => import("./implementations/JsonFormatter")),
@@ -34,6 +42,14 @@ const components: Record<string, React.ComponentType> = {
   "data-storage-converter": dynamic(() => import("./implementations/DataStorageConverter")),
   "speed-converter": dynamic(() => import("./implementations/SpeedConverter")),
   "timezone-converter": dynamic(() => import("./implementations/TimezoneConverter")),
+  "aspect-ratio-calculator": dynamic(() => import("./implementations/AspectRatioCalculator")),
+  "shoe-size-converter": dynamic(() => import("./implementations/ShoeSizeConverter")),
+  "cooking-converter": dynamic(() => import("./implementations/CookingConverter")),
+  "fuel-cost-calculator": dynamic(() => import("./implementations/FuelCostCalculator")),
+  "electricity-cost-calculator": dynamic(() => import("./implementations/ElectricityCostCalculator")),
+  "area-converter": dynamic(() => import("./implementations/AreaConverter")),
+  "volume-converter": dynamic(() => import("./implementations/VolumeConverter")),
+  "pressure-converter": dynamic(() => import("./implementations/PressureConverter")),
 
   // Generators
   "timer-stopwatch": dynamic(() => import("./implementations/TimerStopwatch")),
@@ -51,6 +67,20 @@ const components: Record<string, React.ComponentType> = {
   "loan-calculator": dynamic(() => import("./implementations/LoanCalculator")),
   "calorie-calculator": dynamic(() => import("./implementations/CalorieCalculator")),
   "tip-calculator": dynamic(() => import("./implementations/TipCalculator")),
+  "salary-calculator": dynamic(() => import("./implementations/SalaryCalculator")),
+  "roi-calculator": dynamic(() => import("./implementations/RoiCalculator")),
+  "discount-calculator": dynamic(() => import("./implementations/DiscountCalculator")),
+  "markup-calculator": dynamic(() => import("./implementations/MarkupCalculator")),
+  "sales-tax-calculator": dynamic(() => import("./implementations/SalesTaxCalculator")),
+  "savings-goal-calculator": dynamic(() => import("./implementations/SavingsGoalCalculator")),
+  "break-even-calculator": dynamic(() => import("./implementations/BreakEvenCalculator")),
+  "inflation-calculator": dynamic(() => import("./implementations/InflationCalculator")),
+  "scientific-calculator": dynamic(() => import("./implementations/ScientificCalculator")),
+  "gpa-calculator": dynamic(() => import("./implementations/GpaCalculator")),
+  "standard-deviation-calculator": dynamic(() => import("./implementations/StandardDeviationCalculator")),
+  "fraction-calculator": dynamic(() => import("./implementations/FractionCalculator")),
+  "quadratic-equation-solver": dynamic(() => import("./implementations/QuadraticEquationSolver")),
+  "average-calculator": dynamic(() => import("./implementations/AverageCalculator")),
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {
