@@ -1,4 +1,4 @@
-# ToolNest - Tool Expansion Roadmap (40 → 200)
+# Toolvia - Tool Expansion Roadmap (40 → 200)
 
 ## Current: 40 tools across 5 categories
 

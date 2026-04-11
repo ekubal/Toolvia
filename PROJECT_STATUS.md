@@ -1,4 +1,4 @@
-# ToolNest - Status projektu
+# Toolvia - Status projektu
 
 ## Koncept
 

@@ -10,7 +10,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-white text-xs font-bold">
-                TN
+                Tv
               </div>
               <span className="text-lg font-bold text-foreground">
                 {siteConfig.name}
