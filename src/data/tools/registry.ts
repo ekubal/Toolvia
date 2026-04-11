@@ -154,7 +154,7 @@ export const tools: Tool[] = [
     slug: "hash-generator",
     name: "Hash Generator",
     description: "Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text.",
-    longDescription: "Generate cryptographic hashes from any text input using SHA-1, SHA-256, SHA-384, and SHA-512 algorithms. Uses the Web Crypto API for secure, client-side hashing — your data never leaves the browser. Useful for verifying file integrity, generating checksums, and security applications.",
+    longDescription: "Generate cryptographic hashes from any text input using SHA-1, SHA-256, SHA-384, and SHA-512 algorithms. Uses the Web Crypto API for secure, client-side hashing - your data never leaves the browser. Useful for verifying file integrity, generating checksums, and security applications.",
     category: "developer",
     icon: "#️⃣",
     keywords: ["hash generator", "sha256", "sha512", "sha1", "checksum", "hash function"],
@@ -187,7 +187,7 @@ export const tools: Tool[] = [
     name: "Color Converter",
     description: "Convert colors between HEX, RGB, and HSL formats instantly.",
     longDescription:
-      "Enter a color in any format — HEX, RGB, or HSL — and see it converted to all other formats in real time. Includes a live color preview swatch. Essential for designers, front-end developers, and anyone working with CSS colors who needs to switch between color notations quickly.",
+      "Enter a color in any format - HEX, RGB, or HSL - and see it converted to all other formats in real time. Includes a live color preview swatch. Essential for designers, front-end developers, and anyone working with CSS colors who needs to switch between color notations quickly.",
     category: "converter",
     icon: "🎨",
     keywords: ["color converter", "hex to rgb", "rgb to hsl", "color picker", "css colors"],
@@ -433,9 +433,9 @@ export const tools: Tool[] = [
   {
     slug: "jwt-decoder",
     name: "JWT Decoder",
-    description: "Decode and inspect JSON Web Tokens — view header, payload, and expiration status.",
+    description: "Decode and inspect JSON Web Tokens - view header, payload, and expiration status.",
     longDescription:
-      "Paste a JWT token to instantly decode its header and payload with syntax-highlighted JSON output. Automatically detects expiration status by reading the exp claim and shows human-readable dates for iat, exp, and nbf fields. All processing happens client-side — your tokens never leave the browser.",
+      "Paste a JWT token to instantly decode its header and payload with syntax-highlighted JSON output. Automatically detects expiration status by reading the exp claim and shows human-readable dates for iat, exp, and nbf fields. All processing happens client-side - your tokens never leave the browser.",
     category: "developer",
     icon: "🔓",
     keywords: ["jwt decoder", "jwt parser", "json web token", "jwt debugger", "token decoder"],
@@ -459,7 +459,7 @@ export const tools: Tool[] = [
     name: "Number Base Converter",
     description: "Convert numbers between binary, octal, decimal, and hexadecimal instantly.",
     longDescription:
-      "Type a number in any base — binary (base 2), octal (base 8), decimal (base 10), or hexadecimal (base 16) — and see it converted to all other bases in real time. Handles arbitrarily large numbers using BigInt. Includes a searchable ASCII table showing decimal, hex, binary, and character values for codes 0-127.",
+      "Type a number in any base - binary (base 2), octal (base 8), decimal (base 10), or hexadecimal (base 16) - and see it converted to all other bases in real time. Handles arbitrarily large numbers using BigInt. Includes a searchable ASCII table showing decimal, hex, binary, and character values for codes 0-127.",
     category: "converter",
     icon: "🔢",
     keywords: ["binary converter", "hex converter", "decimal to binary", "number base converter", "octal converter"],

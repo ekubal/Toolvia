@@ -129,18 +129,18 @@ export default function CompoundInterestCalculator() {
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <p className="mb-1 text-xs text-gray-500">Final amount</p>
-            <p className={resultCls}>{valid && finalAmount !== null ? fmt(finalAmount) : "—"}</p>
+            <p className={resultCls}>{valid && finalAmount !== null ? fmt(finalAmount) : "-"}</p>
           </div>
           <div>
             <p className="mb-1 text-xs text-gray-500">Total interest earned</p>
-            <p className={resultCls}>{valid && totalInterest !== null ? fmt(totalInterest) : "—"}</p>
+            <p className={resultCls}>{valid && totalInterest !== null ? fmt(totalInterest) : "-"}</p>
           </div>
           <div>
             <p className="mb-1 text-xs text-gray-500">Effective annual rate</p>
             <p className={resultCls}>
               {valid && earPct !== null
                 ? `${earPct.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`
-                : "—"}
+                : "-"}
             </p>
           </div>
         </div>

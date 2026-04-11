@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/config";
 
 export const runtime = "edge";
-export const alt = `${siteConfig.name} — Free Online Tools`;
+export const alt = `${siteConfig.name} - Free Online Tools`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default function OgImage() {
             lineHeight: 1.4,
           }}
         >
-          Free Online Tools — Fast, Private, No Sign-Up
+          Free Online Tools - Fast, Private, No Sign-Up
         </p>
         <div
           style={{

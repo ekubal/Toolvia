@@ -138,7 +138,7 @@ export default function TipCalculator() {
               {tipAmount !== null ? (
                 <span className={resultCls}>{fmtMoney(tipAmount)}</span>
               ) : (
-                <span className="text-sm text-muted-foreground">—</span>
+                <span className="text-sm text-muted-foreground">-</span>
               )}
             </dd>
           </div>
@@ -148,7 +148,7 @@ export default function TipCalculator() {
               {total !== null ? (
                 <span className={resultCls}>{fmtMoney(total)}</span>
               ) : (
-                <span className="text-sm text-muted-foreground">—</span>
+                <span className="text-sm text-muted-foreground">-</span>
               )}
             </dd>
           </div>
@@ -158,7 +158,7 @@ export default function TipCalculator() {
               {perPerson !== null ? (
                 <span className={resultCls}>{fmtMoney(perPerson)}</span>
               ) : (
-                <span className="text-sm text-muted-foreground">—</span>
+                <span className="text-sm text-muted-foreground">-</span>
               )}
             </dd>
           </div>
@@ -168,7 +168,7 @@ export default function TipCalculator() {
               {tipPerPerson !== null ? (
                 <span className={resultCls}>{fmtMoney(tipPerPerson)}</span>
               ) : (
-                <span className="text-sm text-muted-foreground">—</span>
+                <span className="text-sm text-muted-foreground">-</span>
               )}
             </dd>
           </div>

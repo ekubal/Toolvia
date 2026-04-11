@@ -246,7 +246,7 @@ export default function BaseConverter() {
               )}
               <div className="mt-2 flex items-stretch gap-2">
                 <div className={`min-w-0 flex-1 ${resultCls}`}>
-                  {resultText || (raw === "" ? "\u00a0" : "—")}
+                  {resultText || (raw === "" ? "\u00a0" : "-")}
                 </div>
                 <button
                   type="button"
@@ -263,7 +263,7 @@ export default function BaseConverter() {
 
       <div className={sectionCls}>
         <label htmlFor="ascii-filter" className={labelCls}>
-          ASCII (0–127) — filter
+          ASCII (0–127) - filter
         </label>
         <input
           id="ascii-filter"

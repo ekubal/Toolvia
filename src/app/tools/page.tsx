@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "All Tools",
   description:
-    "Browse our complete collection of free online tools — text analyzers, developer utilities, unit converters, generators, and more.",
+    "Browse our complete collection of free online tools - text analyzers, developer utilities, unit converters, generators, and more.",
 };
 
 export default async function ToolsPage({

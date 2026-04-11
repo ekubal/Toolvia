@@ -16,22 +16,22 @@
 |---|--------|-------|
 | 1 | toolnest.com | Narzędzia + gniazdo (przyciągające, ciepłe) |
 | 2 | toolpine.com | Krótka, brandowalna, naturalna |
-| 3 | toolhive.com | Ul narzędzi — sugeruje aktywność |
+| 3 | toolhive.com | Ul narzędzi - sugeruje aktywność |
 | 4 | toolmint.com | Świeża, nowoczesna |
 | 5 | toolbolt.com | Szybkość, energia |
 | 6 | toolpond.com | Spokojna, prosta |
 | 7 | toolspark.com | Iskra, kreatywność |
 | 8 | toolflare.com | Dynamiczna, tech-vibe |
-| 9 | toolcove.com | Zatoczka — bezpieczne miejsce |
-| 10 | toolpeak.com | Szczyt — najlepsze narzędzia |
+| 9 | toolcove.com | Zatoczka - bezpieczne miejsce |
+| 10 | toolpeak.com | Szczyt - najlepsze narzędzia |
 
 ### Kategoria: "Quick/Fast/Instant" + rzeczownik
 
 | # | Domena | Uwagi |
 |---|--------|-------|
-| 11 | quickcalcs.com | Szybkie kalkulatory — bezpośrednia |
-| 12 | quickutil.com | Quick utility — developerski vibe |
-| 13 | fastconvert.com | Jasna obietnica — szybka konwersja |
+| 11 | quickcalcs.com | Szybkie kalkulatory - bezpośrednia |
+| 12 | quickutil.com | Quick utility - developerski vibe |
+| 13 | fastconvert.com | Jasna obietnica - szybka konwersja |
 | 14 | instatools.com | Instant + tools |
 | 15 | snapcalc.com | Snap = natychmiastowy |
 | 16 | quicktab.com | Szybka zakładka z narzędziami |
@@ -52,7 +52,7 @@
 | 26 | keypunch.com | Klasyczny, mocny |
 | 27 | clickneat.com | Kliknij, gotowe |
 | 28 | pureutil.com | Czyste narzędzia |
-| 29 | tidybits.com | Porządne kawałki — sympatyczna |
+| 29 | tidybits.com | Porządne kawałki - sympatyczna |
 | 30 | neatbyte.com | Schludny bajt |
 
 ### Kategoria: "Calc/Convert/Gen" w nazwie
@@ -83,7 +83,7 @@
 | 47 | nutool.com | Nu (nowe) + tool |
 | 48 | retool.com | Re + tool (uwaga: znana marka!) |
 | 49 | ontool.com | On + tool |
-| 50 | usetap.com | Use + tap — jedno dotknięcie |
+| 50 | usetap.com | Use + tap - jedno dotknięcie |
 
 ## Wyniki sprawdzenia dostępności (2026-03-04)
 
@@ -124,10 +124,10 @@ toolbolt.com, toolpond.com, toolflare.com, toolpeak.com, fastconvert.com, instat
 
 ## Rekomendacja TOP 3 (z dostępnych)
 
-1. **toolnest.com** — najlepsza równowaga brandingu i czytelności
-2. **toolcove.com** — krótka, elegancka, łatwa do zapamiętania
-3. **convertly.com** — trendowy suffix `-ly`, profesjonalna
+1. **toolnest.com** - najlepsza równowaga brandingu i czytelności
+2. **toolcove.com** - krótka, elegancka, łatwa do zapamiętania
+3. **convertly.com** - trendowy suffix `-ly`, profesjonalna
 
 ## Następny krok
 
-Zarejestruj domenę na [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (najtańszy renewal — cena hurtowa, zero marży).
+Zarejestruj domenę na [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (najtańszy renewal - cena hurtowa, zero marży).

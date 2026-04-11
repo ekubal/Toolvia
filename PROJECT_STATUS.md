@@ -1,4 +1,4 @@
-# ToolNest — Status projektu
+# ToolNest - Status projektu
 
 ## Koncept
 
@@ -17,7 +17,7 @@ Portal z darmowymi narzędziami online, monetyzowany reklamami. Rynek anglojęzy
 
 - Scaffold projektu z pełnym CI-ready setupem
 - Layout (header, footer, nawigacja)
-- System szablonów — dodanie nowego narzędzia = 3 pliki
+- System szablonów - dodanie nowego narzędzia = 3 pliki
 - Dynamiczny routing `/tools/[slug]` z `generateStaticParams`
 - SEO: sitemap.xml, robots.txt, meta tagi, OpenGraph, keywords
 
@@ -61,11 +61,11 @@ Portal z darmowymi narzędziami online, monetyzowany reklamami. Rynek anglojęzy
 
 ### Uzasadnienie wyboru: Narzędzia online + poradniki
 
-1. **Maksymalne wykorzystanie kompetencji IT** — jako developer budujesz interaktywne narzędzia, których statyczni twórcy treści nie dostarczą. To realny moat.
-2. **Efekt kuli śnieżnej** — każde narzędzie to osobna landing page zbierająca ruch z long-tail keywords latami bez aktualizacji.
-3. **Niska konkurencja w niszach** — zapytania typu "kalkulator OC", "generator regulaminu", "konwerter JSON do CSV" mają tysiące wyszukiwań i słabą konkurencję.
-4. **Naturalny cross-sell z treściami** — narzędzie + artykuł poradnikowy = podwójna wartość SEO.
-5. **Wysoki engagement** — interaktywne narzędzia podnoszą session duration i viewability reklam.
+1. **Maksymalne wykorzystanie kompetencji IT** - jako developer budujesz interaktywne narzędzia, których statyczni twórcy treści nie dostarczą. To realny moat.
+2. **Efekt kuli śnieżnej** - każde narzędzie to osobna landing page zbierająca ruch z long-tail keywords latami bez aktualizacji.
+3. **Niska konkurencja w niszach** - zapytania typu "kalkulator OC", "generator regulaminu", "konwerter JSON do CSV" mają tysiące wyszukiwań i słabą konkurencję.
+4. **Naturalny cross-sell z treściami** - narzędzie + artykuł poradnikowy = podwójna wartość SEO.
+5. **Wysoki engagement** - interaktywne narzędzia podnoszą session duration i viewability reklam.
 
 ## Strategia AI
 
@@ -82,7 +82,7 @@ Portal z darmowymi narzędziami online, monetyzowany reklamami. Rynek anglojęzy
 
 ### Kluczowa zasada
 
-AI jako accelerator, nie jedyny autor. Google nagradza "helpful content" — finalna redakcja i unikalna wartość (screenshoty, dane, doświadczenie) jest kluczowa.
+AI jako accelerator, nie jedyny autor. Google nagradza "helpful content" - finalna redakcja i unikalna wartość (screenshoty, dane, doświadczenie) jest kluczowa.
 
 ## Harmonogram produkcji
 
@@ -160,9 +160,9 @@ Po tych 3 krokach narzędzie automatycznie:
 
 - Kalkulator procentu składanego (compound interest calculator)
 - Kalkulator rat kredytu (loan/mortgage calculator)
-- Konwerter walut (currency converter — wymaga API)
+- Konwerter walut (currency converter - wymaga API)
 - Kalkulator wieku (age calculator)
-- Kalkulator dat (date calculator — days between dates)
+- Kalkulator dat (date calculator - days between dates)
 - Kalkulator kalorii (calorie calculator)
 - Timer / Stoper online (online timer / stopwatch)
 - QR Code Generator

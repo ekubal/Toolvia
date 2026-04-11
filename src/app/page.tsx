@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — Free Online Tools for Text, Dev, Math & Conversions`,
+  title: `${siteConfig.name} - Free Online Tools for Text, Dev, Math & Conversions`,
   description:
     "Free online tools: text analyzers, JSON formatter, unit converters, password generator, and more. Fast, private, no sign-up. Works in your browser.",
   alternates: { canonical: "/" },
@@ -59,7 +59,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6">
           <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-card px-4 py-1.5 text-sm font-medium text-accent shadow-sm">
             <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
-            All tools run in your browser — nothing sent to servers
+            All tools run in your browser - nothing sent to servers
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl">
             Free Online Tools

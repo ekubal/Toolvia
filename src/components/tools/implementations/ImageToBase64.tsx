@@ -201,7 +201,7 @@ export default function ImageToBase64() {
             </div>
             <div className="sm:col-span-2">
               <dt className="text-muted-foreground">MIME type</dt>
-              <dd className="font-mono text-sm text-foreground">{file.type || "—"}</dd>
+              <dd className="font-mono text-sm text-foreground">{file.type || "-"}</dd>
             </div>
           </dl>
         </div>

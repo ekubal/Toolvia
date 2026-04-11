@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!tool) return {};
 
   return {
-    title: `${tool.name} — Free Online Tool`,
+    title: `${tool.name} - Free Online Tool`,
     description: tool.description,
     keywords: tool.keywords,
     openGraph: {

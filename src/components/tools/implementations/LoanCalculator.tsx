@@ -182,16 +182,16 @@ export default function LoanCalculator() {
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <p className="mb-1 text-xs font-medium text-muted-foreground">Monthly payment</p>
-            <div className={resultCls}>{valid && M !== null ? fmtMoney(M) : "—"}</div>
+            <div className={resultCls}>{valid && M !== null ? fmtMoney(M) : "-"}</div>
           </div>
           <div>
             <p className="mb-1 text-xs font-medium text-muted-foreground">Total payment</p>
-            <div className={resultCls}>{valid && totalPaid !== null ? fmtMoney(totalPaid) : "—"}</div>
+            <div className={resultCls}>{valid && totalPaid !== null ? fmtMoney(totalPaid) : "-"}</div>
           </div>
           <div>
             <p className="mb-1 text-xs font-medium text-muted-foreground">Total interest</p>
             <div className={resultCls}>
-              {valid && totalInterest !== null ? fmtMoney(totalInterest) : "—"}
+              {valid && totalInterest !== null ? fmtMoney(totalInterest) : "-"}
             </div>
           </div>
         </div>
