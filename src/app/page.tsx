@@ -1,65 +1,109 @@
-import Image from "next/image";
+import { getAllTools, categories, type ToolCategory } from "@/data/tools/registry";
+import { ToolGrid } from "@/components/tools/ToolGrid";
+import { siteConfig } from "@/lib/config";
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: `${siteConfig.name} — Free Online Tools for Text, Dev, Math & Conversions`,
+  description:
+    "Free online tools: text analyzers, JSON formatter, unit converters, password generator, and more. Fast, private, no sign-up. Works in your browser.",
+  alternates: { canonical: "/" },
+};
+
+const stats = [
+  { value: "40+", label: "Free Tools" },
+  { value: "100%", label: "Client-Side" },
+  { value: "Zero", label: "Sign-Up Required" },
+  { value: "5", label: "Categories" },
+];
 
 export default function Home() {
+  const allTools = getAllTools();
+  const categoryList = Object.entries(categories) as [ToolCategory, (typeof categories)[ToolCategory]][];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+  };
+
+  const toolListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Free Online Tools",
+    numberOfItems: allTools.length,
+    itemListElement: allTools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.name,
+      url: `${siteConfig.url}/tools/${tool.slug}`,
+    })),
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolListLd) }}
+      />
+
+      <section className="relative overflow-hidden border-b border-border bg-accent-light py-20 sm:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,var(--color-accent)/15,transparent)]" />
+        <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6">
+          <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-card px-4 py-1.5 text-sm font-medium text-accent shadow-sm">
+            <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
+            All tools run in your browser — nothing sent to servers
+          </div>
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl">
+            Free Online Tools
+            <span className="mt-2 block text-accent">Built for Speed</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Text analyzers, developer utilities, unit converters, calculators, and generators.
+            No sign-up, no tracking, no nonsense.
           </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {categoryList.map(([key, cat]) => (
+              <Link
+                key={key}
+                href={`/tools?category=${key}`}
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
+              >
+                {cat.icon} {cat.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <div className="text-2xl font-extrabold text-foreground sm:text-3xl">{s.value}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mb-8 flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-foreground">All Tools</h2>
+          <Link
+            href="/tools"
+            className="text-sm font-medium text-accent transition-colors hover:text-accent-hover"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            View all &rarr;
+          </Link>
         </div>
-      </main>
-    </div>
+        <ToolGrid tools={allTools} />
+      </section>
+    </>
   );
 }
