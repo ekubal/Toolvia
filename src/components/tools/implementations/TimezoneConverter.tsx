@@ -34,6 +34,53 @@ function formatInTz(date: Date, tz: string): string {
   });
 }
 
+/** Interpret a datetime-local value as wall-clock time in `timeZone`, not browser local time. */
+function parseDateTimeLocalInTimeZone(dateStr: string, timeZone: string): Date {
+  const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
+  if (!match) return new Date(NaN);
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+
+  let utcMs = Date.UTC(year, month - 1, day, hour, minute);
+
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour12: false,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).formatToParts(new Date(utcMs));
+
+    const got: Partial<Record<Intl.DateTimeFormatPartTypes, number>> = {};
+    for (const part of parts) {
+      if (part.type !== "literal") {
+        got[part.type] = Number(part.value);
+      }
+    }
+
+    const gotUtc = Date.UTC(
+      got.year!,
+      got.month! - 1,
+      got.day!,
+      got.hour!,
+      got.minute!,
+    );
+    const wantUtc = Date.UTC(year, month - 1, day, hour, minute);
+    const diff = wantUtc - gotUtc;
+    if (diff === 0) break;
+    utcMs += diff;
+  }
+
+  return new Date(utcMs);
+}
+
 export default function TimezoneConverter() {
   const [dateStr, setDateStr] = useState(() => {
     const now = new Date();
@@ -43,13 +90,10 @@ export default function TimezoneConverter() {
   });
   const [fromTz, setFromTz] = useState("UTC");
 
-  const date = useMemo(() => {
-    const tempDate = new Date(dateStr);
-    const targetStr = tempDate.toLocaleString("en-US", { timeZone: fromTz });
-    const utcStr = tempDate.toLocaleString("en-US", { timeZone: "UTC" });
-    const diff = new Date(utcStr).getTime() - new Date(targetStr).getTime();
-    return new Date(tempDate.getTime() + diff);
-  }, [dateStr, fromTz]);
+  const date = useMemo(
+    () => parseDateTimeLocalInTimeZone(dateStr, fromTz),
+    [dateStr, fromTz],
+  );
 
   return (
     <div className="space-y-4">
