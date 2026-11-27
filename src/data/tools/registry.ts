@@ -21,6 +21,9 @@ export interface Tool {
   icon: string;
   keywords: string[];
   relatedSlugs: string[];
+  /** "custom": the tool renders its own panels instead of the default card wrapper */
+  layout?: "custom";
+  faqs?: { q: string; a: string }[];
 }
 
 export const categories: Record<ToolCategory, CategoryInfo> = {
@@ -476,12 +479,43 @@ export const tools: Tool[] = [
   {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
-    description: "Calculate percentages: X% of Y, X is what % of Y, and percentage change.",
-    longDescription: "Three percentage calculators in one: find what X% of Y is, find what percentage X is of Y, and calculate the percentage change between two values. Results update in real time as you type. Covers the most common percentage calculations for school, business, and everyday use.",
+    description: "Five calculators in one. Pick a calculation, enter two numbers and see the result as you type.",
+    longDescription: "Five percentage calculators in one: work out a discounted price, find what X% of Y is, find what percentage X is of Y, calculate the percentage change between two values, and reverse a percentage to get the amount before tax or a markup. Results update in real time as you type. Covers the most common percentage calculations for school, business, and everyday use.",
     category: "math",
     icon: "%",
-    keywords: ["percentage calculator", "percent calculator", "percentage change", "percent of"],
+    keywords: ["percentage calculator", "percent calculator", "percentage change", "percent of", "discount calculator", "reverse percentage"],
     relatedSlugs: ["bmi-calculator", "compound-interest-calculator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How do I calculate X% of a number?",
+        a: "Multiply the number by the percentage and divide by 100. For example, 15% of 200 is 200 × 15 ÷ 100 = 30.",
+      },
+      {
+        q: "How do I calculate a discounted price?",
+        a: "Multiply the original price by (1 − discount ÷ 100). A $349 item with 30% off costs 349 × 0.7 = $244.30, so you save $104.70.",
+      },
+      {
+        q: "Are two 20% discounts the same as 40% off?",
+        a: "No. The second discount applies to the already reduced price: $100 → $80 → $64, which is 36% off in total.",
+      },
+      {
+        q: "How do I find what percent one number is of another?",
+        a: "Divide the value by the total and multiply by 100. Scoring 18 out of 24 gives 18 ÷ 24 × 100 = 75%.",
+      },
+      {
+        q: "How do I calculate percentage change?",
+        a: "Subtract the old value from the new one, divide by the old value and multiply by 100. A price going from $80 to $92 is a (92 − 80) ÷ 80 × 100 = 15% increase.",
+      },
+      {
+        q: "How do I find the price before tax or a markup?",
+        a: "Divide the final amount by (1 + percentage ÷ 100). $1,080 including 8% tax was $1,080 ÷ 1.08 = $1,000 before tax.",
+      },
+      {
+        q: "What is the difference between a percent and a percentage point?",
+        a: "A rate rising from 5% to 6% grew by 1 percentage point, but by 20% in relative terms.",
+      },
+    ],
   },
   {
     slug: "bmi-calculator",

@@ -10,6 +10,12 @@
   --accent: #4f46e5;
   --accent-light: #eef2ff;
   --accent-hover: #4338ca;
+  --panel-from: #312e81;
+  --panel-to: #1e1b4b;
+  --panel-foreground: #ffffff;
+  --panel-accent: #a5b4fc;
+  --page: #f4f7fb;
+  --secondary: oklch(95% .012 270);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +29,12 @@
     --accent: #818cf8;
     --accent-light: #1e1b4b;
     --accent-hover: #a5b4fc;
+    --panel-from: #312e81;
+    --panel-to: #172554;
+    --panel-foreground: #ffffff;
+    --panel-accent: #c7d2fe;
+    --page: var(--background);
+    --secondary: var(--muted);
   }
 }
 
@@ -36,6 +48,10 @@
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
   --color-accent-hover: var(--accent-hover);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-accent: var(--panel-accent);
+  --color-page: var(--page);
+  --color-secondary: var(--secondary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -45,7 +61,41 @@ body {
   color: var(--foreground);
 }
 
+/* Tailwind v4 resets buttons to the default cursor */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary {
+  cursor: pointer;
+}
+
+/* Smooth open/close for FAQ items; browsers without ::details-content just toggle instantly */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.25s ease,
+    content-visibility 0.25s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+}
+
 ::selection {
   background-color: var(--accent);
   color: #fff;
+}
+
+@utility bg-result-gradient {
+  background-image: linear-gradient(135deg, var(--panel-from), var(--panel-to));
 }
