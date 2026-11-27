@@ -1,8 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeading } from "@/components/tools/SectionHeading";
-import { Icon, type IconName } from "@/components/tools/icons";
+import type { IconName } from "@/components/tools/icons";
+import {
+  CalcPanel,
+  FormulaCards,
+  IconButton,
+  ModeTabs,
+  NumberField,
+  ResultPanel,
+  type CalcResult,
+} from "@/components/tools/calculator-ui";
 
 type Mode = "discount" | "of" | "ratio" | "change" | "reverse";
 
@@ -80,23 +88,11 @@ const formulas: { icon: IconName; title: string; formula: string; example: strin
   { icon: "undo", title: "Reverse percentage", formula: "base = amount ÷ (1 + p ÷ 100)", example: "$1,080 including 8% tax was $1,000 before tax." },
 ];
 
-
 const fmt = (n: number, digits = 4) =>
   n.toLocaleString("en-US", { maximumFractionDigits: digits });
 const money = (n: number) => `$${fmt(n, 2)}`;
 
-type Step = { text: string; math: string };
-type Result =
-  | { error: string }
-  | {
-      value: string;
-      label: string;
-      steps: Step[];
-      rows?: { label: string; value: string }[];
-      trend?: "up" | "down" | "flat";
-    };
-
-function compute(mode: Mode, a: number, b: number): Result {
+function compute(mode: Mode, a: number, b: number): CalcResult {
   if (mode === "discount") {
     const save = (a * b) / 100;
     const pay = a - save;
@@ -184,247 +180,66 @@ export default function PercentageCalculator() {
   const [mode, setMode] = useState<Mode>(modes[0].id);
   const [a, setA] = useState(modes[0].defaults[0]);
   const [b, setB] = useState(modes[0].defaults[1]);
-  const [copied, setCopied] = useState(false);
 
   const cfg = modes.find((m) => m.id === mode)!;
   const na = parseFloat(a);
   const nb = parseFloat(b);
   const ready = a !== "" && b !== "" && Number.isFinite(na) && Number.isFinite(nb);
-  const result = ready ? compute(mode, na, nb) : null;
+  const computed = ready ? compute(mode, na, nb) : null;
+  const result =
+    computed && !("error" in computed) ? { ...computed, copyValue: computed.value.replace(/[,$]/g, "") } : computed;
 
-  const copy = async () => {
-    if (!result || "error" in result) return;
-    try {
-      await navigator.clipboard.writeText(result.value.replace(/[,$]/g, ""));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {}
-  };
-
-  const swap = () => {
-    setA(b);
-    setB(a);
-  };
-
-  const reset = () => {
-    setA("");
-    setB("");
-  };
-
-  const chipCls = (active: boolean) =>
-    `rounded-full border px-3 py-1 font-mono text-sm transition-colors ${
-      active
-        ? "border-accent bg-accent text-white"
-        : "border-border bg-card text-foreground hover:border-accent hover:text-accent"
-    }`;
-
-  const iconBtn =
-    "grid size-9 place-items-center rounded-lg border border-border text-muted-foreground transition hover:bg-secondary hover:text-foreground";
-
-  const valueCls =
-    result && "trend" in result
-      ? result.trend === "up"
-        ? "text-emerald-300"
-        : result.trend === "down"
-          ? "text-rose-300"
-          : "text-panel-accent"
-      : "text-panel-accent";
-
-  const fields = [
-    { ...cfg.a, id: "field-a", value: a, set: setA },
-    { ...cfg.b, id: "field-b", value: b, set: setB },
-  ];
+  const chipsFor = (chips: Field["chips"]) =>
+    chips === "amount"
+      ? amountChips.map((p) => ({ label: `$${p.toLocaleString("en-US")}`, value: String(p) }))
+      : (chips ?? []).map((p) => ({ label: `${mode === "discount" ? "−" : ""}${p}%`, value: String(p) }));
 
   return (
     <div>
-      <div role="tablist" aria-label="Calculator mode" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {modes.map((m) => {
-          const active = mode === m.id;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              role="tab"
-              id={`tab-${m.id}`}
-              aria-selected={active}
-              aria-controls="calc-panel"
+      <ModeTabs
+        label="Calculator mode"
+        modes={modes}
+        active={mode}
+        onChange={(id) => {
+          const next = modes.find((m) => m.id === id)!;
+          setMode(id);
+          setA(next.defaults[0]);
+          setB(next.defaults[1]);
+        }}
+      />
+
+      <CalcPanel
+        tabId={mode}
+        icon={cfg.icon}
+        title={cfg.title}
+        hint={cfg.hint}
+        actions={
+          <>
+            <IconButton
+              icon="swap"
+              label="Swap values"
               onClick={() => {
-                if (active) return;
-                setMode(m.id);
-                setA(m.defaults[0]);
-                setB(m.defaults[1]);
+                setA(b);
+                setB(a);
               }}
-              className={`grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-                active
-                  ? "border-accent bg-card shadow-md shadow-accent/10"
-                  : "border-transparent bg-secondary hover:border-border hover:bg-card"
-              }`}
-            >
-              <span
-                className={`grid size-9 place-items-center rounded-lg ${
-                  active ? "bg-accent text-white" : "bg-card text-muted-foreground"
-                }`}
-              >
-                <Icon name={m.icon} />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold text-foreground">{m.label}</span>
-                <span className="block truncate text-xs text-muted-foreground">{m.hint}</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <section
-        id="calc-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${mode}`}
-        className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+            />
+            <IconButton
+              icon="eraser"
+              label="Clear values"
+              onClick={() => {
+                setA("");
+                setB("");
+              }}
+            />
+          </>
+        }
+        result={<ResultPanel result={result} emptyText="Enter both values to see the result." />}
       >
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-light text-accent">
-                <Icon name={cfg.icon} className="size-5" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{cfg.title}</h2>
-                <p className="text-sm text-muted-foreground">{cfg.hint}</p>
-              </div>
-            </div>
-            <div className="flex shrink-0 gap-1">
-              <button type="button" onClick={swap} aria-label="Swap values" title="Swap values" className={iconBtn}>
-                <Icon name="swap" />
-              </button>
-              <button type="button" onClick={reset} aria-label="Clear values" title="Clear values" className={iconBtn}>
-                <Icon name="eraser" />
-              </button>
-            </div>
-          </div>
+        <NumberField id="field-a" label={cfg.a.label} value={a} onChange={setA} placeholder={cfg.a.ph} chips={chipsFor(cfg.a.chips)} />
+        <NumberField id="field-b" label={cfg.b.label} value={b} onChange={setB} placeholder={cfg.b.ph} chips={chipsFor(cfg.b.chips)} />
+      </CalcPanel>
 
-          <div className="mt-6 grid gap-6">
-            {fields.map((f) => {
-              const chips = f.chips === "amount" ? amountChips : (f.chips ?? []);
-              return (
-                <div key={f.id}>
-                  <label
-                    htmlFor={f.id}
-                    className="mb-2 block text-xs font-semibold tracking-wider text-muted-foreground uppercase"
-                  >
-                    {f.label}
-                  </label>
-                  <input
-                    id={f.id}
-                    type="number"
-                    inputMode="decimal"
-                    value={f.value}
-                    onChange={(e) => f.set(e.target.value)}
-                    placeholder={f.ph}
-                    className="w-full rounded-xl border border-border bg-card px-4 py-3 font-mono text-2xl text-foreground placeholder:text-muted-foreground/60 transition-all focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/15 focus:outline-none"
-                  />
-                  {chips.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {chips.map((p) => {
-                        const active = f.value === String(p);
-                        return (
-                          <button
-                            key={p}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => f.set(String(p))}
-                            className={chipCls(active)}
-                          >
-                            {f.chips === "amount"
-                              ? `$${p.toLocaleString("en-US")}`
-                              : `${mode === "discount" ? "−" : ""}${p}%`}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div
-          aria-live="polite"
-          className="rounded-3xl bg-result-gradient p-6 text-panel-foreground shadow-lg shadow-accent/20 sm:p-8"
-        >
-          {!result ? (
-            <p className="text-sm text-panel-foreground/70">Enter both values to see the result.</p>
-          ) : "error" in result ? (
-            <p className="text-sm font-medium text-rose-300">{result.error}</p>
-          ) : (
-            <div className="grid gap-6">
-              <div className="min-w-0">
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-                  <p className="min-w-0 text-sm text-panel-foreground/70">{result.label}</p>
-                  <button
-                    type="button"
-                    onClick={copy}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-panel-foreground/25 px-3 py-1 text-sm transition hover:bg-panel-foreground/10"
-                  >
-                    <Icon name="copy" />
-                    {copied ? "Copied" : "Copy"}
-                  </button>
-                </div>
-                <p className={`mt-2 font-mono text-5xl font-semibold break-all ${valueCls}`}>{result.value}</p>
-                {result.rows && (
-                  <dl className="mt-6 divide-y divide-panel-foreground/15 border-y border-panel-foreground/15">
-                    {result.rows.map((r) => (
-                      <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-3 text-sm">
-                        <dt className="min-w-0 text-panel-foreground/70">{r.label}</dt>
-                        <dd className="font-mono">{r.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-              </div>
-
-              <div className="rounded-2xl bg-panel-foreground/5 p-5">
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <Icon name="listOrdered" className="size-4 text-panel-accent" />
-                  How we calculated it
-                </p>
-                <ol className="mt-4 space-y-4">
-                  {result.steps.map((s, i) => (
-                    <li key={i} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
-                      <span className="grid size-6 place-items-center rounded-full bg-panel-accent/20 font-mono text-xs text-panel-accent">
-                        {i + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-panel-foreground/80">{s.text}</div>
-                        <div className="mt-1 font-mono break-words">{s.math}</div>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section aria-labelledby="percentage-formulas" className="mt-20">
-        <SectionHeading id="percentage-formulas" icon="sigma" size="lg">
-          Formulas and examples
-        </SectionHeading>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {formulas.map((f) => (
-            <div key={f.title} className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="flex items-center gap-2 font-semibold text-foreground">
-                <Icon name={f.icon} className="size-4 text-accent" />
-                {f.title}
-              </h3>
-              <p className="mt-3 rounded-lg bg-secondary px-3 py-2 font-mono text-sm text-foreground">{f.formula}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{f.example}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <FormulaCards id="percentage-formulas" items={formulas} />
     </div>
   );
 }

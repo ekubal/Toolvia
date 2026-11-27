@@ -74,12 +74,39 @@ export const tools: Tool[] = [
   {
     slug: "case-converter",
     name: "Case Converter",
-    description: "Convert text between UPPER, lower, Title, camelCase, snake_case, and more.",
-    longDescription: "Instantly convert your text to any case format: uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case, or CONSTANT_CASE. Each conversion shows a live preview with one-click copy. Essential for developers and writers who need consistent text formatting.",
+    description: "Paste any text and get it in nine cases at once, from Title Case to snake_case. Copy any format with one click.",
+    longDescription: "Instantly convert your text to any case format: uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case, or CONSTANT_CASE. Every format updates live as you type and can be copied with one click. Handles accented letters and splits existing camelCase or snake_case names into words. Essential for developers and writers who need consistent text formatting.",
     category: "text",
     icon: "🔠",
-    keywords: ["case converter", "uppercase", "lowercase", "title case", "camelcase", "snake case"],
+    keywords: ["case converter", "uppercase", "lowercase", "title case", "camelcase", "snake case", "pascal case", "kebab case"],
     relatedSlugs: ["word-counter", "slug-generator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What is the difference between Title Case and Sentence case?",
+        a: "Title Case capitalises the first letter of every word (The Quick Brown Fox). Sentence case capitalises only the first word of each sentence (The quick brown fox), like normal prose.",
+      },
+      {
+        q: "What is the difference between camelCase and PascalCase?",
+        a: "Both join words without spaces and capitalise each new word. camelCase starts with a lowercase letter (userName), PascalCase starts with a capital (UserName).",
+      },
+      {
+        q: "When should I use snake_case or kebab-case?",
+        a: "snake_case is common for Python variables, database columns and file names. kebab-case is used in URLs, CSS class names and package names, because hyphens are easy to read in a browser address bar.",
+      },
+      {
+        q: "Can I convert an existing variable name to another case?",
+        a: "Yes. Paste a name like userProfileImageUrl or user_profile_image_url and the tool splits it into words, so you get user-profile-image-url, UserProfileImageUrl and every other format.",
+      },
+      {
+        q: "Does the converter work with accented letters?",
+        a: "Yes. Letters like é, ü, ł or ż are converted to upper or lower case correctly and are kept as part of the word in code styles.",
+      },
+      {
+        q: "Is my text sent anywhere?",
+        a: "No. The conversion runs entirely in your browser, so the text never leaves your device.",
+      },
+    ],
   },
   {
     slug: "text-reverser",
@@ -380,13 +407,40 @@ export const tools: Tool[] = [
   {
     slug: "fuel-cost-calculator",
     name: "Fuel Cost Calculator",
-    description: "Estimate fuel volume and trip cost for US miles and mpg or metric km and liters per 100 km.",
+    description: "Estimate how much fuel a trip needs and what it costs, in miles and mpg or kilometers and liters.",
     longDescription:
       "Enter distance, vehicle efficiency, and fuel price. US mode uses miles, miles per gallon, and price per gallon. Metric mode uses kilometers, liters per 100 km or km per liter, and price per liter. Outputs total fuel needed and total cost for the trip.",
     category: "math",
     icon: "⛽",
     keywords: ["fuel cost", "gas calculator", "mpg cost", "l per 100km", "trip fuel"],
     relatedSlugs: ["length-converter", "percentage-calculator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How do I calculate the fuel cost of a trip?",
+        a: "Work out how much fuel the trip needs, then multiply it by the fuel price. A 300-mile trip at 30 mpg needs 300 ÷ 30 = 10 gallons; at $3.50 per gallon it costs $35.",
+      },
+      {
+        q: "How do I convert mpg to L/100 km?",
+        a: "Divide 235.21 by the mpg figure. 30 mpg (US) is about 235.21 ÷ 30 = 7.8 L/100 km. The same formula works the other way: 235.21 ÷ L/100 km gives mpg.",
+      },
+      {
+        q: "What is the difference between L/100 km and km/L?",
+        a: "L/100 km says how many liters a car burns over 100 km, so lower is better. km/L says how far a car goes on one liter, so higher is better. 7 L/100 km equals about 14.3 km/L.",
+      },
+      {
+        q: "How do I calculate the cost of a round trip?",
+        a: "Double the one-way distance before entering it. A 150-mile drive each way is a 300-mile round trip.",
+      },
+      {
+        q: "How do I split the fuel cost between passengers?",
+        a: "Divide the trip cost by the number of people sharing it. A $35 trip shared by 4 people costs $8.75 each.",
+      },
+      {
+        q: "Why is my real fuel cost higher than the estimate?",
+        a: "Official efficiency figures are measured in ideal conditions. Traffic, high speeds, air conditioning, cargo and cold weather can raise consumption by 10–30%.",
+      },
+    ],
   },
   {
     slug: "electricity-cost-calculator",
