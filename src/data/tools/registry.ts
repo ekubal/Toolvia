@@ -64,12 +64,39 @@ export const tools: Tool[] = [
   {
     slug: "word-counter",
     name: "Word Counter",
-    description: "Count words, characters, sentences, and paragraphs in your text instantly.",
-    longDescription: "Paste or type your text to get an instant breakdown of word count, character count (with and without spaces), sentence count, paragraph count, and estimated reading time. Perfect for writers, students, and SEO professionals who need to meet specific length requirements.",
+    description: "Paste text and get live word, character, sentence, and paragraph counts plus reading and speaking time. Copy the full summary in one click.",
+    longDescription: "Paste or type your text to get an instant breakdown of words, characters (with and without spaces), sentences, paragraphs, lines, and estimated reading and speaking time. Try sample texts, clear with one click, and copy a plain-text summary of every metric. Perfect for writers, students, speakers, and SEO professionals who need to meet specific length requirements. Everything runs in your browser.",
     category: "text",
     icon: "📊",
-    keywords: ["word counter", "character counter", "text analysis", "word count", "reading time"],
-    relatedSlugs: ["case-converter", "lorem-ipsum-generator"],
+    keywords: ["word counter", "character counter", "text analysis", "word count", "reading time", "speaking time"],
+    relatedSlugs: ["character-counter", "case-converter", "lorem-ipsum-generator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What counts as a word?",
+        a: "Anything separated by whitespace. \"Hello world\" is 2 words. Leading and trailing spaces are ignored, so empty input shows 0 words.",
+      },
+      {
+        q: "How is reading time different from speaking time?",
+        a: "Reading time assumes about 200 words per minute (typical silent reading). Speaking time assumes about 150 words per minute, a comfortable pace for presentations and scripts.",
+      },
+      {
+        q: "How are sentences and paragraphs counted?",
+        a: "Sentences are groups ending with ., !, or ?. Paragraphs are blocks separated by a blank line. Text without end punctuation still counts as one sentence; text without blank lines counts as one paragraph.",
+      },
+      {
+        q: "Can I use this for SEO or social media limits?",
+        a: "Yes. Check character count (with and without spaces) for meta descriptions, titles, and tweets, and word count for blog posts, essays, and briefs.",
+      },
+      {
+        q: "Is my text sent anywhere?",
+        a: "No. Counting runs entirely in your browser, so the text never leaves your device.",
+      },
+      {
+        q: "Can I copy all the stats at once?",
+        a: "Yes. Use the Copy button on the result panel to put a plain-text summary of every metric on your clipboard.",
+      },
+    ],
   },
   {
     slug: "case-converter",
