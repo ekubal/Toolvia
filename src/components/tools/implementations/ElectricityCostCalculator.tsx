@@ -1,114 +1,165 @@
 "use client";
 
 import { useState } from "react";
+import type { IconName } from "@/components/tools/icons";
+import {
+  CalcPanel,
+  FormulaCards,
+  IconButton,
+  NumberField,
+  ResultPanel,
+  type CalcResult,
+} from "@/components/tools/calculator-ui";
 
-const inputCls =
-  "w-full rounded-lg border border-border bg-background p-2 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none";
-const labelCls = "mb-1 block text-sm font-medium text-foreground/70";
-const cardCls = "rounded-lg border border-border p-4";
-const resultCls =
-  "rounded-lg bg-accent/10 px-3 py-2 font-mono text-sm font-bold text-accent";
+const formulas: { icon: IconName; title: string; formula: string; example: string }[] = [
+  {
+    icon: "zap",
+    title: "Daily energy (kWh)",
+    formula: "kWh/day = watts × hours ÷ 1000",
+    example: "A 100 W lamp on for 8 hours uses 100 × 8 ÷ 1000 = 0.8 kWh per day.",
+  },
+  {
+    icon: "tag",
+    title: "Daily cost",
+    formula: "cost/day = kWh/day × price per kWh",
+    example: "0.8 kWh at 0.16 per kWh costs 0.128 per day.",
+  },
+  {
+    icon: "calendar",
+    title: "Weekly / monthly / yearly",
+    formula: "period = daily × 7 / 30 / 365",
+    example: "Same daily use for 30 days: 0.8 × 30 = 24 kWh and 0.128 × 30 = 3.84 in cost.",
+  },
+  {
+    icon: "clock",
+    title: "Hours per day",
+    formula: "hours = average on-time in a 24-hour day",
+    example: "A fridge that runs half the day averages about 12 hours of use, not 24 at full load.",
+  },
+];
+
+const fmt = (n: number, digits = 3) =>
+  n.toLocaleString("en-US", { maximumFractionDigits: digits });
+const fixed2 = (n: number) =>
+  n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function compute(watts: number, hours: number, price: number): CalcResult {
+  if (watts < 0 || hours < 0 || price < 0) {
+    return { error: "Wattage, hours and price can't be negative." };
+  }
+  if (hours > 24) {
+    return { error: "Hours of use per day can't be more than 24." };
+  }
+
+  const kwhDay = (watts * hours) / 1000;
+  const costDay = kwhDay * price;
+  const weekKwh = kwhDay * 7;
+  const weekCost = costDay * 7;
+  const monthKwh = kwhDay * 30;
+  const monthCost = costDay * 30;
+  const yearKwh = kwhDay * 365;
+  const yearCost = costDay * 365;
+
+  return {
+    label: "Estimated daily cost",
+    value: fixed2(costDay),
+    copyValue: costDay.toFixed(2),
+    rows: [
+      { label: "Daily energy", value: `${fmt(kwhDay)} kWh` },
+      { label: "Weekly (7 days)", value: `${fmt(weekKwh)} kWh · ${fixed2(weekCost)}` },
+      { label: "Monthly (30 days)", value: `${fmt(monthKwh)} kWh · ${fixed2(monthCost)}` },
+      { label: "Yearly (365 days)", value: `${fmt(yearKwh)} kWh · ${fixed2(yearCost)}` },
+    ],
+    steps: [
+      {
+        text: "Convert watt-hours to kilowatt-hours",
+        math: `${fmt(watts)} W × ${fmt(hours)} h ÷ 1000 = ${fmt(kwhDay)} kWh/day`,
+      },
+      {
+        text: "Multiply by your electricity price",
+        math: `${fmt(kwhDay)} × ${fmt(price, 4)} = ${fixed2(costDay)} / day`,
+      },
+      {
+        text: "Scale to longer periods",
+        math: `×7 week · ×30 month · ×365 year`,
+      },
+    ],
+  };
+}
 
 export default function ElectricityCostCalculator() {
   const [watts, setWatts] = useState("100");
   const [hoursPerDay, setHoursPerDay] = useState("8");
   const [priceKwh, setPriceKwh] = useState("0.16");
 
-  const w = parseFloat(watts);
-  const h = parseFloat(hoursPerDay);
-  const price = parseFloat(priceKwh);
-
-  const valid =
-    watts.trim() !== "" &&
-    hoursPerDay.trim() !== "" &&
-    priceKwh.trim() !== "" &&
-    !Number.isNaN(w) &&
-    !Number.isNaN(h) &&
-    !Number.isNaN(price) &&
-    w >= 0 &&
-    h >= 0 &&
-    price >= 0;
-
-  const kwhPerDay = valid ? (w * h) / 1000 : 0;
-  const dailyCost = valid ? kwhPerDay * price : 0;
-  const weeklyKwh = kwhPerDay * 7;
-  const weeklyCost = dailyCost * 7;
-  const monthlyKwh = kwhPerDay * 30;
-  const monthlyCost = dailyCost * 30;
-  const yearlyKwh = kwhPerDay * 365;
-  const yearlyCost = dailyCost * 365;
-
-  const fmtCost = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtKwh = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 3 });
+  const values = [watts, hoursPerDay, priceKwh].map((v) => parseFloat(v));
+  const ready =
+    [watts, hoursPerDay, priceKwh].every((v) => v.trim() !== "") && values.every(Number.isFinite);
+  const result = ready ? compute(values[0], values[1], values[2]) : null;
 
   return (
-    <div className="space-y-4">
-      <div className={cardCls}>
-        <h3 className="mb-3 text-sm font-semibold text-foreground/80">Device and rates</h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label htmlFor="elec-watts" className={labelCls}>
-              Power draw (watts)
-            </label>
-            <input id="elec-watts" type="number" min={0} step="any" value={watts} onChange={(e) => setWatts(e.target.value)} className={inputCls} />
-          </div>
-          <div>
-            <label htmlFor="elec-hours" className={labelCls}>
-              Hours of use per day
-            </label>
-            <input
-              id="elec-hours"
-              type="number"
-              min={0}
-              step="any"
-              value={hoursPerDay}
-              onChange={(e) => setHoursPerDay(e.target.value)}
-              className={inputCls}
-            />
-          </div>
-          <div>
-            <label htmlFor="elec-price" className={labelCls}>
-              Electricity price (per kWh)
-            </label>
-            <input id="elec-price" type="number" min={0} step="any" value={priceKwh} onChange={(e) => setPriceKwh(e.target.value)} className={inputCls} />
-          </div>
-        </div>
-        <p className="mt-3 text-xs text-foreground/60">Cost is your local currency per kWh times kWh (same number no matter which currency you use).</p>
-      </div>
+    <div>
+      <CalcPanel
+        icon="zap"
+        title="How much does this device cost to run?"
+        hint="Enter wattage, hours of use per day and your price per kWh. Cost uses the same number in any currency."
+        actions={
+          <IconButton
+            icon="eraser"
+            label="Clear values"
+            onClick={() => {
+              setWatts("");
+              setHoursPerDay("");
+              setPriceKwh("");
+            }}
+          />
+        }
+        result={
+          <ResultPanel result={result} emptyText="Enter wattage, hours and price to see the cost." />
+        }
+      >
+        <NumberField
+          id="elec-watts"
+          label="Power draw (watts)"
+          value={watts}
+          onChange={setWatts}
+          placeholder="100"
+          chips={[
+            { label: "10 W", value: "10" },
+            { label: "60 W", value: "60" },
+            { label: "100 W", value: "100" },
+            { label: "1500 W", value: "1500" },
+          ]}
+        />
+        <NumberField
+          id="elec-hours"
+          label="Hours of use per day"
+          value={hoursPerDay}
+          onChange={setHoursPerDay}
+          placeholder="8"
+          chips={[
+            { label: "1 h", value: "1" },
+            { label: "4 h", value: "4" },
+            { label: "8 h", value: "8" },
+            { label: "24 h", value: "24" },
+          ]}
+        />
+        <NumberField
+          id="elec-price"
+          label="Electricity price (per kWh)"
+          value={priceKwh}
+          onChange={setPriceKwh}
+          placeholder="0.16"
+          chips={[
+            { label: "0.12", value: "0.12" },
+            { label: "0.16", value: "0.16" },
+            { label: "0.25", value: "0.25" },
+            { label: "0.40", value: "0.40" },
+          ]}
+        />
+      </CalcPanel>
 
-      {valid ? (
-        <div className={cardCls}>
-          <h3 className="mb-3 text-sm font-semibold text-foreground/80">Energy and cost</h3>
-          <div className="mb-4">
-            <p className="mb-1 text-sm font-medium text-foreground/70">Average daily energy</p>
-            <div className={resultCls}>{fmtKwh(kwhPerDay)} kWh</div>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-3">
-              <div className="text-xs font-medium text-foreground/70">Daily</div>
-              <div className="mt-1 font-mono text-sm text-foreground">{fmtKwh(kwhPerDay)} kWh</div>
-              <div className={resultCls + " mt-2"}>{fmtCost(dailyCost)}</div>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <div className="text-xs font-medium text-foreground/70">Weekly (7 days)</div>
-              <div className="mt-1 font-mono text-sm text-foreground">{fmtKwh(weeklyKwh)} kWh</div>
-              <div className={resultCls + " mt-2"}>{fmtCost(weeklyCost)}</div>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <div className="text-xs font-medium text-foreground/70">Monthly (30 days)</div>
-              <div className="mt-1 font-mono text-sm text-foreground">{fmtKwh(monthlyKwh)} kWh</div>
-              <div className={resultCls + " mt-2"}>{fmtCost(monthlyCost)}</div>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <div className="text-xs font-medium text-foreground/70">Yearly (365 days)</div>
-              <div className="mt-1 font-mono text-sm text-foreground">{fmtKwh(yearlyKwh)} kWh</div>
-              <div className={resultCls + " mt-2"}>{fmtCost(yearlyCost)}</div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <p className="text-sm text-foreground/60">Enter non-negative wattage, hours, and price.</p>
-      )}
+      <FormulaCards id="electricity-formulas" items={formulas} />
     </div>
   );
 }

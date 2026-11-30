@@ -150,6 +150,78 @@ const paths = {
       <circle cx="18" cy="5" r="3" />
     </>
   ),
+  zap: (
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </>
+  ),
+  calendar: (
+    <>
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M3 10h18" />
+    </>
+  ),
+  landmark: (
+    <>
+      <path d="M10 18v-7" />
+      <path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847a1 1 0 0 1-.5 1.9H3.754a1 1 0 0 1-.5-1.9z" />
+      <path d="M14 18v-7" />
+      <path d="M18 18v-7" />
+      <path d="M3 22h18" />
+      <path d="M6 18v-7" />
+    </>
+  ),
+  arrowRightLeft: (
+    <>
+      <path d="m16 3 4 4-4 4" />
+      <path d="M20 7H4" />
+      <path d="m8 21-4-4 4-4" />
+      <path d="M4 17h16" />
+    </>
+  ),
+  strikethrough: (
+    <>
+      <path d="M16 4H9a3 3 0 0 0-2.83 4" />
+      <path d="M14 12a4 4 0 0 1 0 8H6" />
+      <line x1="4" x2="20" y1="12" y2="12" />
+    </>
+  ),
+  underline: (
+    <>
+      <path d="M6 4v6a6 6 0 0 0 12 0V4" />
+      <line x1="4" x2="20" y1="20" y2="20" />
+    </>
+  ),
+  slash: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m15 9-6 6" />
+    </>
+  ),
+  hardDrive: (
+    <>
+      <line x1="22" x2="2" y1="12" y2="12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+      <line x1="6" x2="6.01" y1="16" y2="16" />
+      <line x1="10" x2="10.01" y1="16" y2="16" />
+    </>
+  ),
+  binary: (
+    <>
+      <rect x="14" y="14" width="4" height="6" rx="1" />
+      <rect x="6" y="4" width="4" height="6" rx="1" />
+      <path d="M6 20h4" />
+      <path d="M14 10h4" />
+      <path d="M6 14v2" />
+      <path d="M14 4v2" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof paths;

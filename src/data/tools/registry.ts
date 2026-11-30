@@ -246,11 +246,38 @@ export const tools: Tool[] = [
     name: "Strikethrough Text",
     description: "Apply Unicode combining strikethrough, underline, or slash overlay to each character.",
     longDescription:
-      "Generate styled text using combining characters U+0336, U+0332, and U+0338 after each glyph. Copy each variant separately. Appearance depends on fonts; newlines are left unmarked.",
+      "Generate styled text with combining characters U+0336, U+0332 and U+0338 after each glyph. See all three variants live, copy any one with a click, and try sample phrases. Appearance depends on fonts; newlines stay unmarked so multi-line lists still work.",
     category: "text",
     icon: "✂️",
     keywords: ["strikethrough unicode", "combining character", "fancy text", "line through text"],
     relatedSlugs: ["upside-down-text", "small-text-generator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How does Unicode strikethrough work?",
+        a: "The tool inserts a combining character (U+0336) after each letter or digit. The mark draws through the previous glyph. It is plain text, not HTML or markdown formatting.",
+      },
+      {
+        q: "Will this work on Discord, Twitter or Slack?",
+        a: "Often yes, because those apps accept Unicode. Results depend on the font they use. If a platform strips combining marks, the text will look normal again.",
+      },
+      {
+        q: "Why do some letters look uneven?",
+        a: "Combining overlays sit relative to each glyph's box. Wide, narrow or emoji characters may look inconsistent. That is a font limitation, not a bug in the generator.",
+      },
+      {
+        q: "What happens to new lines?",
+        a: "Line breaks (\\n and \\r) are left unmarked so your paragraphs and lists keep their structure when you paste.",
+      },
+      {
+        q: "Can I use underline or slash instead?",
+        a: "Yes. The tool also builds combining underline (U+0332) and slash overlay (U+0338). Copy whichever variant you need.",
+      },
+      {
+        q: "Does my text leave the browser?",
+        a: "No. Conversion runs locally. Nothing you type is uploaded.",
+      },
+    ],
   },
   {
     slug: "small-text-generator",
@@ -371,12 +398,40 @@ export const tools: Tool[] = [
   {
     slug: "data-storage-converter",
     name: "Data Storage Converter",
-    description: "Convert between bytes, KB, MB, GB, TB, and PB instantly.",
-    longDescription: "Convert digital storage values between bytes, kilobytes, megabytes, gigabytes, terabytes, and petabytes. Uses binary (1024-based) units as standard in computing. Essential for developers, system administrators, and anyone working with file sizes and storage capacity.",
+    description: "Convert between bytes, KB/MB/GB and KiB/MiB/GiB with binary or decimal modes.",
+    longDescription:
+      "Convert digital storage between bytes and larger units. Switch Binary (IEC, 1024 — KiB, MiB, GiB) for what operating systems usually show, or Decimal (SI, 1000 — KB, MB, GB) for how drives are often marketed. Every unit updates live with one-click copy, plus a clear explanation of why the two systems disagree.",
     category: "converter",
     icon: "💾",
-    keywords: ["data storage converter", "bytes to gb", "mb to gb", "file size converter"],
-    relatedSlugs: ["speed-converter", "length-converter"],
+    keywords: ["data storage converter", "bytes to gb", "mb to gb", "kib to mb", "file size converter", "gib to gb"],
+    relatedSlugs: ["speed-converter", "base-converter"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What is the difference between MB and MiB?",
+        a: "MB (megabyte) is usually 1000×1000 bytes in the decimal (SI) system. MiB (mebibyte) is always 1024×1024 bytes in the binary (IEC) system. A 700 MiB file is larger than a 700 MB (SI) file.",
+      },
+      {
+        q: "Why does my 1 TB drive show less space in Windows?",
+        a: "Manufacturers often use decimal TB (1000⁴ bytes). Windows reports binary GiB/TiB (1024-based). 1 TB ≈ 0.91 TiB, so the OS shows a smaller number for the same capacity.",
+      },
+      {
+        q: "Which mode should I use?",
+        a: "Use Binary for RAM, OS file sizes and most developer tools. Use Decimal when matching hard-drive or marketing labels that say GB/TB without the “i”.",
+      },
+      {
+        q: "Does this convert bits or Mbps?",
+        a: "No. It converts byte-based storage units only. Network speeds in Mbps are bits per second; divide by 8 to get megabytes per second before comparing to file sizes.",
+      },
+      {
+        q: "Can I copy a converted value?",
+        a: "Yes. Each unit card has a copy button that puts the formatted amount and unit on your clipboard.",
+      },
+      {
+        q: "Is my input uploaded?",
+        a: "No. All conversion runs in your browser.",
+      },
+    ],
   },
   {
     slug: "speed-converter",
@@ -474,11 +529,38 @@ export const tools: Tool[] = [
     name: "Electricity Cost Calculator",
     description: "Estimate kWh and daily to yearly cost from wattage, hours per day, and price per kWh.",
     longDescription:
-      "Enter device wattage, average hours of use per day, and your electricity rate per kilowatt-hour. See average daily energy in kWh plus estimated cost and energy for a week, month, and year at the same usage pattern.",
+      "Enter device wattage, average hours of use per day, and your electricity rate per kilowatt-hour. See a step-by-step breakdown of daily energy and cost, plus weekly, monthly and yearly totals at the same usage pattern. Quick-pick chips cover common wattages, hours and rates.",
     category: "math",
     icon: "💡",
     keywords: ["electricity cost", "kwh calculator", "watt cost", "energy bill", "power cost"],
-    relatedSlugs: ["percentage-calculator", "compound-interest-calculator"],
+    relatedSlugs: ["percentage-calculator", "fuel-cost-calculator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How do I calculate electricity cost from watts?",
+        a: "Multiply watts by hours of use, divide by 1000 to get kWh, then multiply by your price per kWh. A 100 W device for 8 hours uses 0.8 kWh; at 0.16 per kWh that costs 0.128 per day.",
+      },
+      {
+        q: "Where do I find my price per kWh?",
+        a: "Check your electricity bill or utility portal. Many bills list a rate in your currency per kWh. If you pay a flat monthly fee, divide that fee by the kWh used in the period for an approximate average rate.",
+      },
+      {
+        q: "Should I enter 24 hours for a fridge?",
+        a: "Only if the compressor truly runs all day. Most appliances cycle on and off. Use the average hours the device draws power, or use the nameplate wattage with a typical duty cycle (for example 8–12 hours for many fridges).",
+      },
+      {
+        q: "Why is the monthly total based on 30 days?",
+        a: "Thirty days is a simple average month. For a calendar month use that month's day count, or scale the daily figure by 365 ÷ 12 ≈ 30.4 for a yearly average month.",
+      },
+      {
+        q: "Does currency matter?",
+        a: "No. Enter the numeric price per kWh in whatever currency you use. The calculator multiplies kWh by that number; the result is in the same currency.",
+      },
+      {
+        q: "Is my data sent to a server?",
+        a: "No. All calculations run in your browser. Nothing about your wattage, hours or rates is uploaded.",
+      },
+    ],
   },
   {
     slug: "area-converter",
@@ -827,11 +909,38 @@ export const tools: Tool[] = [
     name: "Roman Numeral Converter",
     description: "Convert between Roman numerals and decimal numbers (1-3999).",
     longDescription:
-      "Convert any number from 1 to 3999 to its Roman numeral representation, or convert Roman numerals back to decimal. Input validation ensures correct Roman numeral syntax. Includes a handy reference table of all Roman numeral symbol values.",
+      "Switch between decimal and Roman with dedicated modes. Convert any whole number from 1 to 3999 with a step-by-step greedy breakdown, or parse standard Roman numerals with validation. Includes a reference for symbols and subtractive pairs, plus sample chips and one-click swap between directions.",
     category: "converter",
     icon: "🏛️",
     keywords: ["roman numeral converter", "roman numerals", "roman to decimal", "decimal to roman"],
-    relatedSlugs: ["base-converter", "length-converter"],
+    relatedSlugs: ["base-converter", "number-to-words"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What range of numbers can I convert?",
+        a: "Standard classical Roman numerals cover 1 to 3999. Zero and numbers at 4000 or above need overlines or other extensions that this tool does not use.",
+      },
+      {
+        q: "What is subtractive notation?",
+        a: "When a smaller symbol comes before a larger one, you subtract. IV is 4 (5 − 1), IX is 9, XL is 40, XC is 90, CD is 400 and CM is 900. Only these pairs are allowed in standard form.",
+      },
+      {
+        q: "Why is IIII invalid but IV valid?",
+        a: "Classical rules prefer subtractive pairs over four repeats of the same symbol (IIII, XXXX, etc.). This converter accepts the standard forms used in most textbooks and clocks that follow the same rule.",
+      },
+      {
+        q: "Does letter case matter?",
+        a: "No. Input is normalised to uppercase. You can type xiv or XIV.",
+      },
+      {
+        q: "What does the swap button do?",
+        a: "It switches conversion direction and, when the current result is valid, carries that result into the other mode so you can round-trip check a value.",
+      },
+      {
+        q: "Is conversion done on a server?",
+        a: "No. Everything runs in your browser; the numbers never leave your device.",
+      },
+    ],
   },
   {
     slug: "base-converter",
