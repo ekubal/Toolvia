@@ -213,11 +213,34 @@ export const tools: Tool[] = [
     name: "Whitespace Remover",
     description: "Trim, collapse spaces, remove tabs, blank lines, or all spaces with live counts.",
     longDescription:
-      "Clean up pasted text with checkboxes for trimming ends, collapsing runs of spaces, removing every space character, dropping blank lines, and stripping tabs. Compare character counts before and after each change.",
+      "Paste messy text and toggle options for trimming ends, collapsing space runs, removing every space, dropping blank lines, and stripping tabs. See before/after character counts and copy the cleaned result in one click. Sample snippets help you try each option quickly.",
     category: "text",
     icon: "🧽",
     keywords: ["remove whitespace", "trim text", "collapse spaces", "remove blank lines"],
     relatedSlugs: ["character-counter", "find-and-replace"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What does trim do?",
+        a: "It removes whitespace only from the start and end of the whole text. Spaces and newlines in the middle stay unless you enable other options.",
+      },
+      {
+        q: "Collapse spaces vs remove all spaces?",
+        a: "Collapse turns runs of spaces into a single space (\"a    b\" → \"a b\"). Remove all deletes every space character. When remove-all is on, collapse is disabled.",
+      },
+      {
+        q: "Do tabs count as spaces?",
+        a: "No. Use “Remove tab characters” separately. Collapse and remove-all only affect the regular space character (U+0020).",
+      },
+      {
+        q: "Will this change my line breaks?",
+        a: "Only if you enable “Remove blank lines”, which drops lines that are empty or only whitespace. Other options keep your line structure.",
+      },
+      {
+        q: "Is my text uploaded?",
+        a: "No. Cleaning runs entirely in your browser.",
+      },
+    ],
   },
   {
     slug: "text-repeater",
@@ -357,13 +380,36 @@ export const tools: Tool[] = [
   {
     slug: "color-converter",
     name: "Color Converter",
-    description: "Convert colors between HEX, RGB, and HSL formats instantly.",
+    description: "Convert colors between HEX, RGB, and HSL with a live swatch and one-click copy.",
     longDescription:
-      "Enter a color in any format - HEX, RGB, or HSL - and see it converted to all other formats in real time. Includes a live color preview swatch. Essential for designers, front-end developers, and anyone working with CSS colors who needs to switch between color notations quickly.",
+      "Switch input mode between HEX, RGB and HSL. See a live preview swatch and copy-ready CSS values for every format. Sample chips, #RGB shorthand support and format notes make it quick for designers and front-end developers.",
     category: "converter",
     icon: "🎨",
     keywords: ["color converter", "hex to rgb", "rgb to hsl", "color picker", "css colors"],
-    relatedSlugs: ["temperature-converter", "length-converter"],
+    relatedSlugs: ["css-gradient-generator", "data-storage-converter"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "What HEX formats are supported?",
+        a: "Full six-digit values like #6366f1, with or without the #. Three-digit shorthand such as #f0a expands to #ff00aa.",
+      },
+      {
+        q: "Why does HSL sometimes change the HEX slightly?",
+        a: "HSL uses rounded percentages. Converting HSL → RGB → HEX can differ by one channel from the original HEX. RGB ↔ HEX stays exact.",
+      },
+      {
+        q: "Can I copy CSS-ready values?",
+        a: "Yes. Each result card copies HEX, rgb(...) or hsl(...) so you can paste straight into CSS or design tools.",
+      },
+      {
+        q: "Does this include alpha / opacity?",
+        a: "Not yet. The converter focuses on opaque HEX, RGB and HSL. Add alpha in CSS with / a or rgba() when you need transparency.",
+      },
+      {
+        q: "Is my color data uploaded?",
+        a: "No. Conversion runs entirely in your browser.",
+      },
+    ],
   },
   {
     slug: "temperature-converter",
@@ -436,12 +482,36 @@ export const tools: Tool[] = [
   {
     slug: "speed-converter",
     name: "Speed Converter",
-    description: "Convert between m/s, km/h, mph, knots, ft/s, and Mach.",
-    longDescription: "Convert speed values between meters per second, kilometers per hour, miles per hour, knots, feet per second, and Mach number. All conversions update in real time. Useful for aviation, navigation, physics, and everyday speed comparisons.",
+    description: "Convert between m/s, km/h, mph, knots, ft/s, and Mach with live copy cards.",
+    longDescription:
+      "Enter a speed, pick the source unit, and see meters per second, km/h, mph, knots, ft/s and Mach update together. Copy any value in one click. Mach uses an approximate sea-level speed of sound (343 m/s). Handy for driving, aviation, sailing and physics.",
     category: "converter",
     icon: "🏎️",
-    keywords: ["speed converter", "mph to kmh", "knots to mph", "velocity converter"],
-    relatedSlugs: ["length-converter", "temperature-converter"],
+    keywords: ["speed converter", "mph to kmh", "knots to mph", "velocity converter", "mach converter"],
+    relatedSlugs: ["length-converter", "fuel-cost-calculator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How do I convert km/h to m/s?",
+        a: "Divide by 3.6. 100 km/h is about 27.78 m/s. The converter does this automatically when you pick km/h as the source.",
+      },
+      {
+        q: "How accurate is Mach?",
+        a: "This tool uses ≈343 m/s (about 20°C at sea level). The real speed of sound changes with temperature and altitude, so treat Mach as an approximation.",
+      },
+      {
+        q: "What is a knot?",
+        a: "One knot is one nautical mile per hour, about 1.852 km/h. It is standard in aviation and maritime navigation.",
+      },
+      {
+        q: "Can I copy a converted value?",
+        a: "Yes. Each unit card has a copy button that puts the number and unit on your clipboard.",
+      },
+      {
+        q: "Is conversion done on a server?",
+        a: "No. Everything runs in your browser.",
+      },
+    ],
   },
   {
     slug: "timezone-converter",
@@ -469,11 +539,34 @@ export const tools: Tool[] = [
     name: "Shoe Size Converter",
     description: "Convert shoe sizes between US men, US women, EU, UK, and Japan (cm) with a clear grid.",
     longDescription:
-      "Pick your sizing system, enter your size, and see interpolated equivalents across US men, US women, EU, UK, and Japanese length in centimeters. Uses a retail-style chart with linear interpolation between tabulated points. Fit varies by brand; use this as a starting guide.",
+      "Pick a sizing system, enter your size, and see live equivalents for US men, US women, EU, UK and Japanese cm. Quick size chips, one-click copy and chart notes included. Uses a retail-style table with linear interpolation between rows. Fit still varies by brand.",
     category: "converter",
     icon: "👟",
     keywords: ["shoe size", "us to eu shoe", "uk shoe size", "jp cm shoe", "size chart"],
     relatedSlugs: ["length-converter", "weight-converter"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How accurate is the conversion?",
+        a: "It follows a common retail chart with interpolation between listed sizes. Brands often run large or small, so treat the result as a starting point and check the maker’s own chart when you can.",
+      },
+      {
+        q: "What is JP (cm)?",
+        a: "Japanese shoe sizes are based on approximate foot length in centimetres (similar to Mondopoint). Measuring heel to toe gives a better match than guessing from US/EU alone.",
+      },
+      {
+        q: "Do half sizes work?",
+        a: "Yes. Values between chart rows are interpolated so EU, UK and JP stay in proportion to your input.",
+      },
+      {
+        q: "US Men vs US Women?",
+        a: "US women’s sizes are typically about 1.5 higher than men’s for the same last. Pick the system that matches the label on your shoes.",
+      },
+      {
+        q: "Is anything uploaded?",
+        a: "No. Conversion runs in your browser only.",
+      },
+    ],
   },
   {
     slug: "cooking-converter",
@@ -784,11 +877,34 @@ export const tools: Tool[] = [
     name: "Discount Calculator",
     description: "Find the sale price and savings from an original price and discount percentage.",
     longDescription:
-      "Enter an original price and discount percent to see the final price and how much you save. Quick preset buttons cover common discounts (5% through 50%). Helpful for shopping, retail math, and promotions.",
+      "Enter an original price and percent off to see what you pay, how much you save, and a step-by-step breakdown. Quick chips cover common prices and discounts from 5% to 50%. Built for shopping, retail math and promotions. For other percentage problems, use the Percentage Calculator.",
     category: "math",
     icon: "🏷️",
     keywords: ["discount calculator", "sale price", "percent off", "savings calculator", "markdown calculator"],
     relatedSlugs: ["percentage-calculator", "sales-tax-calculator"],
+    layout: "custom",
+    faqs: [
+      {
+        q: "How do I calculate a discount?",
+        a: "Multiply the original price by the discount percent, divide by 100 to get savings, then subtract from the original price. A $99.99 item at 20% off costs $79.99 and saves $20.00.",
+      },
+      {
+        q: "Does currency matter?",
+        a: "No. Enter the numeric price; the result uses the same units. The calculator does not add a currency symbol so it works for any locale.",
+      },
+      {
+        q: "What if I have two discounts in a row?",
+        a: "Apply them one after another to the current price. 20% then 10% off $100 is $80, then $72 — not a flat 30% ($70).",
+      },
+      {
+        q: "How is this different from the Percentage Calculator?",
+        a: "This tool focuses on sale price and savings with shopping-oriented chips and steps. The Percentage Calculator covers five broader modes (including discount) for school and general math.",
+      },
+      {
+        q: "Is my data uploaded?",
+        a: "No. All math runs in your browser.",
+      },
+    ],
   },
   {
     slug: "markup-calculator",

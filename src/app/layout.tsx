@@ -58,7 +58,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <GoogleTagManager gtmId="GTM-WL5DNX96" />
+      {process.env.NODE_ENV === "production" && (
+        <GoogleTagManager gtmId="GTM-WL5DNX96" />
+      )}
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground font-sans antialiased`}
       >

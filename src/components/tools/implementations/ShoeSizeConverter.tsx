@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
-
-const inputCls =
-  "w-full rounded-lg border border-border bg-background p-2 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none";
-const selectCls = inputCls;
-const labelCls = "mb-1 block text-sm font-medium text-foreground/70";
-const cardCls = "rounded-lg border border-border p-4";
-const resultCls =
-  "rounded-lg bg-accent/10 px-3 py-2 font-mono text-sm font-bold text-accent";
+import { Icon, type IconName } from "@/components/tools/icons";
+import {
+  CalcPanel,
+  FormulaCards,
+  IconButton,
+  NumberField,
+  chipCls,
+  fieldLabelCls,
+} from "@/components/tools/calculator-ui";
 
 type SystemKey = "usm" | "usw" | "eu" | "uk" | "jp";
 
-const SHOE_ROWS: { usM: number; usW: number; uk: number; eu: number; jp: number }[] = [
+type ShoeRow = { usM: number; usW: number; uk: number; eu: number; jp: number };
+
+const SHOE_ROWS: ShoeRow[] = [
   { usM: 3, usW: 4.5, uk: 2, eu: 35, jp: 22 },
   { usM: 3.5, usW: 5, uk: 2.5, eu: 35.5, jp: 22.5 },
   { usM: 4, usW: 5.5, uk: 3, eu: 36, jp: 23 },
@@ -36,7 +39,42 @@ const SHOE_ROWS: { usM: number; usW: number; uk: number; eu: number; jp: number 
   { usM: 13, usW: 14.5, uk: 12, eu: 47, jp: 31 },
 ];
 
-function getKey(row: (typeof SHOE_ROWS)[0], sys: SystemKey): number {
+const SYSTEMS: { key: SystemKey; label: string; short: string; chips: number[] }[] = [
+  { key: "usm", label: "US Men", short: "US M", chips: [7, 8, 9, 10, 11, 12] },
+  { key: "usw", label: "US Women", short: "US W", chips: [6, 7, 8, 9, 10, 11] },
+  { key: "eu", label: "EU", short: "EU", chips: [38, 40, 42, 43, 44, 46] },
+  { key: "uk", label: "UK", short: "UK", chips: [5, 6, 7, 8, 9, 10] },
+  { key: "jp", label: "Japan (cm)", short: "JP cm", chips: [24, 25, 26, 27, 28, 29] },
+];
+
+const formulas: { icon: IconName; title: string; formula: string; example: string }[] = [
+  {
+    icon: "footprints",
+    title: "Retail chart mapping",
+    formula: "look up nearest tabulated sizes",
+    example: "US Men 9 maps to about EU 42.5, UK 8 and JP 27.5 cm on this chart.",
+  },
+  {
+    icon: "trendingUp",
+    title: "Half sizes",
+    formula: "linear interpolation between rows",
+    example: "A size between two chart rows is blended so EU/UK/JP stay consistent.",
+  },
+  {
+    icon: "info",
+    title: "Brand variance",
+    formula: "same number ≠ same fit",
+    example: "Nike, Adidas and dress shoes often differ by half a size. Treat results as a guide.",
+  },
+  {
+    icon: "route",
+    title: "Japan (cm)",
+    formula: "JP ≈ foot length in centimetres",
+    example: "Japanese sizing is close to Mondopoint (foot length). Measure heel to toe for a better match.",
+  },
+];
+
+function getKey(row: ShoeRow, sys: SystemKey): number {
   switch (sys) {
     case "usm":
       return row.usM;
@@ -48,12 +86,14 @@ function getKey(row: (typeof SHOE_ROWS)[0], sys: SystemKey): number {
       return row.uk;
     case "jp":
       return row.jp;
-    default:
-      return row.usM;
   }
 }
 
-function interpolateRows(value: number, sys: SystemKey): (typeof SHOE_ROWS)[0] {
+function rowValue(row: ShoeRow, sys: SystemKey): number {
+  return getKey(row, sys);
+}
+
+function interpolateRows(value: number, sys: SystemKey): ShoeRow {
   const sorted = [...SHOE_ROWS].sort((a, b) => getKey(a, sys) - getKey(b, sys));
   if (value <= getKey(sorted[0]!, sys)) return sorted[0]!;
   const last = sorted[sorted.length - 1]!;
@@ -78,14 +118,6 @@ function interpolateRows(value: number, sys: SystemKey): (typeof SHOE_ROWS)[0] {
   return last;
 }
 
-const SYSTEMS: { key: SystemKey; label: string }[] = [
-  { key: "usm", label: "US Men" },
-  { key: "usw", label: "US Women" },
-  { key: "eu", label: "EU" },
-  { key: "uk", label: "UK" },
-  { key: "jp", label: "JP (cm)" },
-];
-
 function fmt(n: number): string {
   const rounded = Math.abs(n - Math.round(n)) < 0.05 ? Math.round(n) : Math.round(n * 2) / 2;
   return rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1);
@@ -94,77 +126,124 @@ function fmt(n: number): string {
 export default function ShoeSizeConverter() {
   const [system, setSystem] = useState<SystemKey>("usm");
   const [sizeInput, setSizeInput] = useState("9");
+  const [copied, setCopied] = useState<string | null>(null);
 
+  const cfg = SYSTEMS.find((s) => s.key === system)!;
   const parsed = parseFloat(sizeInput);
-  const row = !Number.isNaN(parsed) && sizeInput.trim() !== "" ? interpolateRows(parsed, system) : null;
+  const ready = sizeInput.trim() !== "" && Number.isFinite(parsed);
+  const row = ready ? interpolateRows(parsed, system) : null;
+
+  const copy = async (key: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+      setTimeout(() => setCopied((c) => (c === key ? null : c)), 1500);
+    } catch {
+      /* ignore */
+    }
+  };
 
   return (
-    <div className="space-y-4">
-      <div className={cardCls}>
-        <h3 className="mb-3 text-sm font-semibold text-foreground/80">Your size</h3>
-        <div className="flex flex-wrap items-end gap-4">
-          <div className="min-w-[160px] flex-1">
-            <label htmlFor="shoe-system" className={labelCls}>
-              System
-            </label>
-            <select id="shoe-system" value={system} onChange={(e) => setSystem(e.target.value as SystemKey)} className={selectCls}>
-              {SYSTEMS.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
+    <div>
+      <CalcPanel
+        icon="footprints"
+        title="Convert your shoe size across regions"
+        hint="Approximate retail chart with interpolation. Brands vary — try shoes on when you can."
+        actions={
+          <IconButton
+            icon="eraser"
+            label="Clear size"
+            onClick={() => setSizeInput("")}
+          />
+        }
+        result={
+          <div aria-live="polite">
+            {!row ? (
+              <p className="rounded-2xl border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
+                Enter a size to see equivalents in every system.
+              </p>
+            ) : (
+              <ul className="grid gap-3">
+                {SYSTEMS.map((s) => {
+                  const v = rowValue(row, s.key);
+                  const display = fmt(v);
+                  const copyText = `${s.label}: ${display}`;
+                  const done = copied === s.key;
+                  const isSource = s.key === system;
+                  return (
+                    <li
+                      key={s.key}
+                      className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-2xl p-4 shadow-md ${
+                        isSource
+                          ? "bg-result-gradient text-panel-foreground shadow-accent/15"
+                          : "border border-border bg-card text-foreground shadow-accent/5"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p
+                          className={`text-xs ${
+                            isSource ? "text-panel-foreground/70" : "text-muted-foreground"
+                          }`}
+                        >
+                          {s.label}
+                          {isSource ? " · source" : ""}
+                        </p>
+                        <p
+                          className={`mt-1 font-mono text-2xl font-semibold ${
+                            isSource ? "text-panel-accent" : "text-foreground"
+                          }`}
+                        >
+                          {display}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copy(s.key, copyText)}
+                        aria-label={`Copy ${s.label}`}
+                        title={done ? "Copied" : `Copy ${s.label}`}
+                        className={`grid size-8 shrink-0 place-items-center rounded-md border transition ${
+                          isSource
+                            ? "border-panel-foreground/25 hover:bg-panel-foreground/10"
+                            : "border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
+                        }`}
+                      >
+                        <Icon name={done ? "check" : "copy"} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
-          <div className="min-w-[120px] flex-1">
-            <label htmlFor="shoe-size" className={labelCls}>
-              Size
-            </label>
-            <input
-              id="shoe-size"
-              type="number"
-              step="any"
-              value={sizeInput}
-              onChange={(e) => setSizeInput(e.target.value)}
-              className={inputCls}
-            />
+        }
+      >
+        <div>
+          <p className={fieldLabelCls}>Sizing system</p>
+          <div className="flex flex-wrap gap-2">
+            {SYSTEMS.map((s) => (
+              <button
+                key={s.key}
+                type="button"
+                aria-pressed={system === s.key}
+                onClick={() => setSystem(s.key)}
+                className={chipCls(system === s.key)}
+              >
+                {s.short}
+              </button>
+            ))}
           </div>
         </div>
-        <p className="mt-3 text-xs text-foreground/60">
-          Approximate conversion from common retail charts. Brands vary; try shoes on when possible.
-        </p>
-      </div>
+        <NumberField
+          id="shoe-size"
+          label={`Size (${cfg.label})`}
+          value={sizeInput}
+          onChange={setSizeInput}
+          placeholder={String(cfg.chips[2])}
+          chips={cfg.chips.map((n) => ({ label: String(n), value: String(n) }))}
+        />
+      </CalcPanel>
 
-      {row ? (
-        <div className={cardCls}>
-          <h3 className="mb-3 text-sm font-semibold text-foreground/80">Equivalent sizes</h3>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {SYSTEMS.map((s) => {
-              const v =
-                s.key === "usm"
-                  ? row.usM
-                  : s.key === "usw"
-                    ? row.usW
-                    : s.key === "eu"
-                      ? row.eu
-                      : s.key === "uk"
-                        ? row.uk
-                        : row.jp;
-              const active = s.key === system;
-              return (
-                <div
-                  key={s.key}
-                  className={`rounded-lg border border-border p-3 text-center ${active ? "ring-2 ring-accent/40" : ""}`}
-                >
-                  <div className="text-xs font-medium text-foreground/70">{s.label}</div>
-                  <div className={active ? resultCls + " mt-2" : "mt-2 font-mono text-sm font-semibold text-foreground"}>{fmt(v)}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ) : (
-        <p className="text-sm text-foreground/60">Enter a numeric size.</p>
-      )}
+      <FormulaCards id="shoe-notes" title="How conversion works" icon="footprints" items={formulas} />
     </div>
   );
 }

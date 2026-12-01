@@ -90,7 +90,6 @@ export default function StrikethroughText() {
         title="Style text with Unicode overlays"
         hint="Type or paste text. Each combining mark is applied after every character except newlines."
         actions={<IconButton icon="eraser" label="Clear text" onClick={() => setText("")} />}
-        stacked
         result={
           <div aria-live="polite">
             {!text.trim() ? (
